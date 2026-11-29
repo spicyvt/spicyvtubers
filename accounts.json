@@ -4231,6 +4231,7 @@
     "joystick": "nakivt",
     "channel": "naki_vt",
     "twitch": "naki_vt",
+    "youtube": "nakivt",
     "xHandles": ["nakivt", "nakieclipse"],
     "socials": "https://www.nakiokami.com/",
     "avatar": "avatarsx"
@@ -15779,6 +15780,33 @@
     "channel": "Toasty",
     "twitch": "toastyanarchy",
     "xHandles": ["toastyanarchyy"],
+    "avatar": "avatarsx"
+  },
+  {
+    "slug": "aozoravt",
+    "fansly": "aozoravt",
+    "channel": "AozoraVT",
+    "twitch": "aozoravt",
+    "xHandles": ["aozorammd"],
+    "avatar": "avatarsx"
+  },
+  {
+    "slug": "elfielovevt",
+    "fansly": "elfielove",
+    "channel": "ElfieLoveVT",
+    "twitch": "elfielovevt",
+    "youtube": "elfielovevt",
+    "xHandles": ["elfielovevt"],
+    "socials": "https://linktr.ee/elfielove",
+    "avatar": "avatarsx"
+  },
+  {
+    "slug": "zybervt",
+    "fansly": "zybervt",
+    "channel": "Zyber",
+    "twitch": "zybervtuber",
+    "xHandles": ["zybervtuber", "zybersus"],
+    "socials": "https://zyberlinks.carrd.co/",
     "avatar": "avatarsx"
   },
   {

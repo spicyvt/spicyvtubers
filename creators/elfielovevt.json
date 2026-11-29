@@ -1,0 +1,100 @@
+{
+    "bio": "I'm Elfie - VTUBER, the Priestess of Dark Elves✨💫💎",
+    "twitch": {
+        "id": "864996910",
+        "login": "elfielovevt",
+        "displayName": "ElfieLoveVT",
+        "createdAt": "2022-12-30T17:53:07.788171Z",
+        "updatedAt": "2025-09-11T17:04:51.513579Z",
+        "description": "I'm Elfie - VTUBER, the Priestess of Dark Elves✨💫💎 ",
+        "primaryColorHex": null,
+        "followers": {
+            "totalCount": 1010
+        },
+        "follows": {
+            "totalCount": 7
+        },
+        "roles": {
+            "isPartner": false,
+            "isAffiliate": true
+        },
+        "lastBroadcast": {
+            "startedAt": "2025-02-02T18:50:37.660893Z"
+        },
+        "profileImageUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/d6389e32-04d8-488a-b69b-279f76dd68de-profile_image-300x300.png",
+        "fetchedAt": "2026-11-29T15:30:06Z"
+    },
+    "youtube": {
+        "id": "UCtUqUA6Ajuod1TT0BGVBgzQ",
+        "handle": "ElfieLoveVT",
+        "title": "Elfie Love",
+        "description": "Hi, I'm Elfie Love - Next-Gen LIVE 3D streamer! 💜\nWatch my LIVE streams on https://www.twitch.tv/elfielovevt  🚀",
+        "channelUrl": "https://www.youtube.com/channel/UCtUqUA6Ajuod1TT0BGVBgzQ",
+        "keywords": "Vtuber 3D anime waifu streamer animation fun twitch game avatar VRchat VR online USA live joke AI manga virtual \"virtual reality\" girl Europe english prank shorts women \"gamer girl\" \"anime girl\" \"anime memes\" memes \"live stream\" chat \"chat GPT\" video humor cute kawaii 2D reactions cartoon funny \"motion capture\" omegle chatroulette \"face tracking\" unity \"unreal engine\" otaku \"live streams\" MMD \"miku miku dance\" hololive vshojo projektmelody nyanners ironmouse shylily codemiko cosplay",
+        "profileImageUrl": "https://yt3.googleusercontent.com/TSIynyed_aSgtnbkOgwjBfK4PJmSbhc2A884SsG8Pxdw9Acz_lpJmRcu-p8SK9dsEg_Pa7HDvQ=h300",
+        "subscriberCountText": "351 subscribers",
+        "videoCountText": "151 videos",
+        "fetchedAt": "2026-11-29T15:30:07Z"
+    },
+    "twitter": {
+        "elfielovevt": {
+            "id": null,
+            "handle": "elfielovevt",
+            "displayName": "ELFIE LOVE VTUBER 💜 WAIVI",
+            "description": "HENTAI VTUBER\nThe Priestess of Dark Elves✨💫💎 \n\nMy @WaiViOfficial Family: @CosmicFaith 💜 @VelmoriaDrake",
+            "profileImageUrl": "https://pbs.twimg.com/profile_images/1647923914730008577/NJeWVY6d_400x400.jpg",
+            "followersCount": null,
+            "followingCount": null,
+            "postsCount": null,
+            "accountCreatedAt": null,
+            "profileUrl": "https://x.com/ElfieLoveVT",
+            "fetchedAt": "2026-11-29T15:30:12Z"
+        }
+    },
+    "fansly": {
+        "id": "880173272749076480",
+        "username": "ElfieLove",
+        "displayName": "Elfie Love",
+        "version": 4,
+        "followCount": 1033,
+        "statusId": 1,
+        "accountMediaLikes": 778,
+        "postLikes": 295,
+        "about": "🌸 Waifu | VTuber | Cutie 🌸\nYour adorable 2D waifu with a sweet smile, playful charm, and a voice straight out of a fairytale.✨ \nExclusive videos, teasing ASMR, sweet whispers, soft moans, and enchanting live streams full of laughs, fun, and a little mischief… 🍭\n\nStay close, be sweet, and I might just make your wildest dreams come true. 💖",
+        "location": "",
+        "streaming": {
+            "accountId": "880173272749076480",
+            "channel": {
+                "id": "979400664838840320",
+                "accountId": "880173272749076480",
+                "playbackUrl": "https://8e69c661e048.us-east-1.playback.live-video.net/api/video/v1/us-east-1.862541535858.channel.OySfNelMoCj5.m3u8",
+                "chatRoomId": "979400685533540352",
+                "status": 2,
+                "version": 12,
+                "createdAt": 1795001674000,
+                "updatedAt": null,
+                "stream": {
+                    "id": "979400664838840321",
+                    "historyId": "983090637811236864",
+                    "channelId": "979400664838840320",
+                    "accountId": "880173272749076480",
+                    "title": "Let's play together!🍓I'm so wet and naughty senpai!🔥 !menu !lovenselvl !sweetmenu !discord !links",
+                    "status": 1,
+                    "viewerCount": 48,
+                    "version": 74,
+                    "createdAt": 1795001675000,
+                    "updatedAt": null,
+                    "lastFetchedAt": 1795907243000,
+                    "startedAt": 1795881433000,
+                    "permissions": {
+                        "permissionFlags": []
+                    }
+                },
+                "arn": null,
+                "ingestEndpoint": null
+            },
+            "enabled": true
+        },
+        "fetchedAt": "2026-11-29T15:30:16Z"
+    }
+}

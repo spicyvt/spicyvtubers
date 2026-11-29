@@ -6591,6 +6591,7 @@
             "joystick": "nakivt",
             "channel": "naki_vt",
             "twitch": "naki_vt",
+            "youtube": "nakivt",
             "xHandles": [
                 "nakivt",
                 "nakieclipse"
@@ -6598,7 +6599,7 @@
             "socials": "https://www.nakiokami.com/",
             "avatar": "avatarsx"
         },
-        "generatedAt": "2026-11-27T08:34:12+00:00"
+        "generatedAt": "2026-11-29T15:30:26+00:00"
     },
     "sxrynity": {
         "entry": {
@@ -25708,5 +25709,48 @@
             "avatar": "avatarsx"
         },
         "generatedAt": "2026-11-28T05:19:43+00:00"
+    },
+    "aozoravt": {
+        "entry": {
+            "slug": "aozoravt",
+            "fansly": "aozoravt",
+            "channel": "AozoraVT",
+            "twitch": "aozoravt",
+            "xHandles": [
+                "aozorammd"
+            ],
+            "avatar": "avatarsx"
+        },
+        "generatedAt": "2026-11-29T15:30:26+00:00"
+    },
+    "elfielovevt": {
+        "entry": {
+            "slug": "elfielovevt",
+            "fansly": "elfielove",
+            "channel": "ElfieLoveVT",
+            "twitch": "elfielovevt",
+            "youtube": "elfielovevt",
+            "xHandles": [
+                "elfielovevt"
+            ],
+            "socials": "https://linktr.ee/elfielove",
+            "avatar": "avatarsx"
+        },
+        "generatedAt": "2026-11-29T15:30:26+00:00"
+    },
+    "zybervt": {
+        "entry": {
+            "slug": "zybervt",
+            "fansly": "zybervt",
+            "channel": "Zyber",
+            "twitch": "zybervtuber",
+            "xHandles": [
+                "zybervtuber",
+                "zybersus"
+            ],
+            "socials": "https://zyberlinks.carrd.co/",
+            "avatar": "avatarsx"
+        },
+        "generatedAt": "2026-11-29T15:30:26+00:00"
     }
 }

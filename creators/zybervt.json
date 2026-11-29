@@ -1,0 +1,101 @@
+{
+    "bio": "AWOOOO!!! ~I'm your very own shapeshifter Vtuber!!~🐾💌 Business mail: zybervtuber@gmail.com",
+    "twitch": {
+        "id": "278993351",
+        "login": "zybervtuber",
+        "displayName": "ZyberVtuber",
+        "createdAt": "2018-11-28T17:00:26.819546Z",
+        "updatedAt": "2026-11-27T13:27:11.470576Z",
+        "description": "AWOOOO!!! ~I'm your very own shapeshifter Vtuber!!~🐾💌 Business mail: zybervtuber@gmail.com",
+        "primaryColorHex": "90D1E7",
+        "followers": {
+            "totalCount": 1287
+        },
+        "follows": {
+            "totalCount": 170
+        },
+        "roles": {
+            "isPartner": false,
+            "isAffiliate": true
+        },
+        "lastBroadcast": {
+            "startedAt": "2026-11-27T15:24:41.006644Z"
+        },
+        "profileImageUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/c0da63fb-608a-4345-870b-b91002a8f852-profile_image-300x300.png",
+        "fetchedAt": "2026-11-29T15:30:08Z"
+    },
+    "twitter": {
+        "zybervtuber": {
+            "id": null,
+            "handle": "zybervtuber",
+            "displayName": "Zyber 💙 Vtuber",
+            "description": "💙Awoooo💙\nShapeshifter VTuber \n | 🎨 #ZyberDoodle | 🔞 #ZyberSus | \n\n@katdragonzSHOP\n\nCode ZYBER for 10% off!\n\n🔴 https://t.co/V38teRQ4Ap",
+            "profileImageUrl": "https://pbs.twimg.com/profile_images/1973719469395419136/q-Wb_DXE_400x400.jpg",
+            "followersCount": null,
+            "followingCount": null,
+            "postsCount": null,
+            "accountCreatedAt": null,
+            "profileUrl": "https://x.com/ZyberVtuber",
+            "fetchedAt": "2026-11-29T15:30:13Z"
+        },
+        "zybersus": {
+            "id": null,
+            "handle": "zybersus",
+            "displayName": "ZyberSus💙🔞",
+            "description": "🔞NSFW = #ZyberSus\nShe/Her | 18+ | #Vtuber",
+            "profileImageUrl": "https://pbs.twimg.com/profile_images/1973838186783670272/WwOpdErL_400x400.jpg",
+            "followersCount": null,
+            "followingCount": null,
+            "postsCount": null,
+            "accountCreatedAt": null,
+            "profileUrl": "https://x.com/ZyberSus",
+            "fetchedAt": "2026-11-29T15:30:15Z"
+        }
+    },
+    "fansly": {
+        "id": "822609602104270848",
+        "username": "ZyberVT",
+        "displayName": "Zyber",
+        "version": 5,
+        "followCount": 473,
+        "statusId": 1,
+        "accountMediaLikes": 146,
+        "postLikes": 137,
+        "about": "💙Awoooo💙\n\n🔥 Hiya I'm Zyber, a shapeshifting Vtuber!! I can be what ever you want me to be! 🔥\n\n❤️‍🔥You can find NSFW art, DM with me privately and streams!!❤️‍🔥\n\nWanna spoil me? = https://throne.com/zybervtuber\n\nhttps://zyberlinks.carrd.co/\nReposting any of my content is prohibited and will result in legal action.",
+        "location": "",
+        "streaming": {
+            "accountId": "822609602104270848",
+            "channel": {
+                "id": "863568725524115456",
+                "accountId": "822609602104270848",
+                "playbackUrl": "https://8e69c661e048.us-east-1.playback.live-video.net/api/video/v1/us-east-1.862541535858.channel.QzbfaYs2t8bU.m3u8",
+                "chatRoomId": "887700262532177921",
+                "status": 2,
+                "version": 7,
+                "createdAt": 1767385188000,
+                "updatedAt": null,
+                "stream": {
+                    "id": "863568725524115457",
+                    "historyId": "983108159289700352",
+                    "channelId": "863568725524115456",
+                    "accountId": "822609602104270848",
+                    "title": "I'm back! <3 |  !tipmenu",
+                    "status": 1,
+                    "viewerCount": 9,
+                    "version": 8,
+                    "createdAt": 1767385188000,
+                    "updatedAt": null,
+                    "lastFetchedAt": 1795896284000,
+                    "startedAt": 1795885610000,
+                    "permissions": {
+                        "permissionFlags": []
+                    }
+                },
+                "arn": null,
+                "ingestEndpoint": null
+            },
+            "enabled": true
+        },
+        "fetchedAt": "2026-11-29T15:30:16Z"
+    }
+}

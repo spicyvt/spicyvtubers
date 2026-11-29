@@ -1,0 +1,97 @@
+{
+    "bio": "VRchat Vtuber! Nice to meet you meow!",
+    "twitch": {
+        "id": "1449555808",
+        "login": "aozoravt",
+        "displayName": "AozoraVT",
+        "createdAt": "2026-02-24T15:44:26.00683Z",
+        "updatedAt": "2026-11-28T11:39:59.830946Z",
+        "description": "VRchat Vtuber! Nice to meet you meow!",
+        "primaryColorHex": "00A3A3",
+        "followers": {
+            "totalCount": 2400
+        },
+        "follows": {
+            "totalCount": 37
+        },
+        "roles": {
+            "isPartner": true,
+            "isAffiliate": false
+        },
+        "lastBroadcast": {
+            "startedAt": "2026-11-29T13:46:29.09689Z"
+        },
+        "profileImageUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/edbe3023-146b-4ba3-bc1e-b3fb533322b4-profile_image-300x300.png",
+        "fetchedAt": "2026-11-29T15:30:05Z"
+    },
+    "twitter": {
+        "aozorammd": {
+            "id": null,
+            "handle": "aozorammd",
+            "displayName": "AozoraVT",
+            "description": "https://t.co/dJtDWYL2WL\nhttps://t.co/nBXTsDt7W3\nhttps://t.co/wO0HSGqnEX\nhttps://t.co/v5ieVoNyJx",
+            "profileImageUrl": "https://pbs.twimg.com/profile_images/2079865594208514048/SxgcNX41_400x400.jpg",
+            "followersCount": null,
+            "followingCount": null,
+            "postsCount": null,
+            "accountCreatedAt": null,
+            "profileUrl": "https://x.com/aozorammd",
+            "fetchedAt": "2026-11-29T15:30:10Z"
+        }
+    },
+    "fansly": {
+        "id": "937679306543341568",
+        "username": "AozoraVT",
+        "displayName": null,
+        "version": 5,
+        "followCount": 2072,
+        "statusId": 1,
+        "accountMediaLikes": 946,
+        "postLikes": 409,
+        "about": "Vtuber[Mute]\nIm a Kittycat demon!\nI Make Nude dancing videos and photos!\nand lewd content! follow to see some!\n",
+        "location": "",
+        "streaming": {
+            "accountId": "937679306543341568",
+            "channel": {
+                "id": "948931475422601216",
+                "accountId": "937679306543341568",
+                "playbackUrl": "https://8e69c661e048.us-east-1.playback.live-video.net/api/video/v1/us-east-1.862541535858.channel.UJzeYGeimHNY.m3u8",
+                "chatRoomId": "948931665042886656",
+                "status": 2,
+                "version": 7,
+                "createdAt": 1787737254000,
+                "updatedAt": null,
+                "stream": {
+                    "id": "948931475422601217",
+                    "historyId": "983420369215967232",
+                    "channelId": "948931475422601216",
+                    "accountId": "937679306543341568",
+                    "title": "3$ Clothes Off, 1$Making biscuits, 1$ Cat Dance, 1$ Situps 5$ Suck D",
+                    "status": 1,
+                    "viewerCount": 72,
+                    "version": 60,
+                    "createdAt": 1787737254000,
+                    "updatedAt": null,
+                    "lastFetchedAt": 1795964376000,
+                    "startedAt": 1795960047000,
+                    "permissions": {
+                        "permissionFlags": [
+                            {
+                                "id": "948931641256996864",
+                                "streamId": "948931475422601217",
+                                "type": 0,
+                                "flags": 2,
+                                "price": 0,
+                                "metadata": ""
+                            }
+                        ]
+                    }
+                },
+                "arn": null,
+                "ingestEndpoint": null
+            },
+            "enabled": true
+        },
+        "fetchedAt": "2026-11-29T15:30:16Z"
+    }
+}
