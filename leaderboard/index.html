@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/minstyle239.css">
+<link rel="stylesheet" href="/minstyle240.css">
 </head>
 <body>
 
@@ -95,23 +95,37 @@
 <main class="page leaderboard-page">
   <section class="leaderboard-card">
     <h1 class="leaderboard-title">Fansly Leaderboard</h1>
-    <p class="leaderboard-intro">Live top-500 Fansly rank tracker. Click any name below to graph its rank over time.</p>
+    <p class="leaderboard-intro">Live top-500 Fansly rank tracker. Select creators below to see their details and compare their rank over time.</p>
     <nav id="leaderboard-months" class="fansly-month-pills leaderboard-month-pills" aria-label="Leaderboard month" hidden></nav>
+    <div class="leaderboard-graph-toolbar">
+      <div class="leaderboard-filter-toggle" id="leaderboard-range" role="group" aria-label="Graph range">
+        <button type="button" class="leaderboard-filter-btn" data-range="day">24h</button>
+        <button type="button" class="leaderboard-filter-btn" data-range="week">7d</button>
+        <button type="button" class="leaderboard-filter-btn is-active" data-range="month">Month</button>
+      </div>
+      <button type="button" class="leaderboard-clear-btn" id="leaderboard-clear-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg><span>Clear</span></button>
+    </div>
     <div id="leaderboard-graph" class="leaderboard-graph" data-loading>Loading leaderboard…</div>
-    <div class="leaderboard-selected-row">
-      <div id="leaderboard-selected" class="leaderboard-selected"></div>
-      <div class="leaderboard-actions">
+    <div id="leaderboard-legend" class="leaderboard-legend"></div>
+  </section>
+  <section class="leaderboard-card">
+    <div class="leaderboard-list-head">
+      <h2 class="leaderboard-list-title">Ranked Accounts <span class="leaderboard-count" id="leaderboard-count"></span></h2>
+      <div class="leaderboard-list-controls">
+        <div class="leaderboard-search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+          <input type="search" id="leaderboard-search" class="leaderboard-search" placeholder="Filter ranked accounts…" aria-label="Filter ranked accounts" autocomplete="off" spellcheck="false">
+        </div>
         <div class="leaderboard-filter-toggle" role="group" aria-label="Filter accounts">
           <button type="button" class="leaderboard-filter-btn is-active" id="leaderboard-filter-indexed" data-filter="indexed">Indexed</button>
           <button type="button" class="leaderboard-filter-btn" id="leaderboard-filter-all" data-filter="all">All</button>
         </div>
-        <button type="button" class="leaderboard-clear-btn" id="leaderboard-clear-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg><span>Clear</span></button>
       </div>
     </div>
-  </section>
-  <section class="leaderboard-card">
-    <h2 class="leaderboard-list-title">All Ranked Accounts</h2>
-    <div id="leaderboard-grid" class="leaderboard-grid" data-loading>Loading leaderboard…</div>
+    <div class="leaderboard-list-header" aria-hidden="true">
+      <span>#</span><span></span><span>Creator</span><span>Followers</span><span>Likes</span><span></span><span></span>
+    </div>
+    <div id="leaderboard-list" class="leaderboard-list" role="list" data-loading>Loading leaderboard…</div>
   </section>
 </main>
 
@@ -132,7 +146,7 @@ Fansly, OnlyFans, Rplay, Joystick or Patreon
   <p>Not affiliated with any platform<br> Contact: <a href="https://x.com/spicy_vtubers">@Spicy_VTubers</a></p>
 </footer>
 
-<script src="/vendor/chart.umd.min.js"></script><script src="/minscript239.js"></script>
+<script src="/vendor/chart.umd.min.js"></script><script src="/minscript240.js"></script>
 <script>window.initLeaderboard();</script>
 </body>
 </html>
