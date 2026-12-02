@@ -2580,6 +2580,8 @@
         labelPointStyle: () => ({ pointStyle: "circle", rotation: 0 }),
       },
     };
+    
+    if (window.matchMedia && window.matchMedia("(hover: none)").matches) options.events = [];
     return new Chart(canvas, {
       type: "line",
       data: { datasets },
