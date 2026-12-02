@@ -1,0 +1,385 @@
+/* OBS overlay (/leaderboard/overlay/view/): inlined into the page at build time.
+   Transparent page; everything is drawn inside .ov. color-scheme matches the
+   main site so the configurator's preview iframe stays transparent too. */
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  padding: 12px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: #f3e9f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ov {
+  --accent: #2698f5;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  /* Intrinsic size regardless of the browser-source/iframe width, so nothing wraps and the reported size is exact. */
+  width: max-content;
+  min-width: 200px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ov[hidden] {
+  display: none;
+}
+
+.ov-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ov-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ov-rank {
+  position: relative;
+  display: inline-block;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ov-rank-hash {
+  font-size: 0.55em;
+  opacity: 0.7;
+  margin-right: 2px;
+  vertical-align: 0.35em;
+}
+
+/* Gold / silver / bronze numbers for the top 3 (same palette as the leaderboard page). */
+.ov-rank-1,
+.ov-rank-2,
+.ov-rank-3 {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.ov-rank-1 {
+  background-image: linear-gradient(135deg, #fde68a, #f59e0b);
+}
+
+.ov-rank-2 {
+  background-image: linear-gradient(135deg, #f1f5f9, #94a3b8);
+}
+
+.ov-rank-3 {
+  background-image: linear-gradient(135deg, #fdba74, #b45309);
+}
+
+.ov-unranked {
+  font-size: 30px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.ov-move {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(243, 233, 240, 0.1);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ov-move small {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ov-move.is-up {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.ov-move.is-down {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.ov-spark {
+  display: block;
+  width: 100%;
+  height: 34px;
+  overflow: visible;
+}
+
+.ov-spark path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ov-cd {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.ov-msg {
+  max-width: 360px;
+  white-space: normal;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(15, 10, 18, 0.8);
+}
+
+/* ---- rank change animation (only rendered on the poll where the rank changed) ---- */
+.ov-rank-roll {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.ov-rank-roll > * {
+  grid-area: 1 / 1;
+}
+
+.ov-anim-up {
+  animation: ov-glow-up 1.6s ease-out;
+}
+
+.ov-anim-down {
+  animation: ov-glow-down 1.6s ease-out;
+}
+
+.ov-anim-up .ov-rank-new {
+  animation: ov-roll-in-up 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.ov-anim-up .ov-rank-old {
+  animation: ov-roll-out-up 0.5s ease-in both;
+}
+
+.ov-anim-down .ov-rank-new {
+  animation: ov-roll-in-down 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.ov-anim-down .ov-rank-old {
+  animation: ov-roll-out-down 0.5s ease-in both;
+}
+
+.ov-flash {
+  animation: ov-flash 2.6s ease-out both;
+}
+
+.ov-move-in {
+  animation: ov-move-in 0.35s ease-out both;
+}
+
+@keyframes ov-roll-in-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes ov-roll-out-up {
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes ov-roll-in-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes ov-roll-out-down {
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes ov-glow-up {
+  0%,
+  100% {
+    transform: none;
+    filter: drop-shadow(0 0 0 rgba(74, 222, 128, 0));
+  }
+  25% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.95));
+  }
+  60% {
+    transform: none;
+    filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.6));
+  }
+}
+
+@keyframes ov-glow-down {
+  0%,
+  100% {
+    transform: none;
+    filter: drop-shadow(0 0 0 rgba(248, 113, 113, 0));
+  }
+  25% {
+    transform: scale(0.92);
+    filter: drop-shadow(0 0 10px rgba(248, 113, 113, 0.95));
+  }
+  60% {
+    transform: none;
+    filter: drop-shadow(0 0 6px rgba(248, 113, 113, 0.6));
+  }
+}
+
+@keyframes ov-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  22%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes ov-move-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- card ---- */
+.ov-card {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(28, 20, 32, 0.88), rgba(15, 10, 18, 0.88));
+  border: 1px solid rgba(243, 233, 240, 0.12);
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ---- pill: everything on one line ---- */
+.ov-pill {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 18px 8px 8px;
+  border-radius: 999px;
+  background: rgba(15, 10, 18, 0.85);
+  border: 1px solid rgba(243, 233, 240, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.ov-pill .ov-title {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+}
+
+.ov-pill:not(:has(.ov-title)) {
+  padding-left: 18px;
+}
+
+.ov-pill .ov-rank {
+  font-size: 30px;
+}
+
+.ov-pill .ov-unranked {
+  font-size: 20px;
+}
+
+.ov-pill .ov-move {
+  font-size: 14px;
+  padding: 3px 8px;
+}
+
+.ov-pill .ov-spark {
+  width: 80px;
+  height: 24px;
+}
+
+/* ---- minimal: no panel, outlined text readable over any scene ---- */
+.ov-minimal {
+  min-width: 0;
+  gap: 2px;
+}
+
+.ov-minimal .ov-title,
+.ov-minimal .ov-cd {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.ov-minimal .ov-rank-num,
+.ov-minimal .ov-rank-hash {
+  -webkit-text-stroke: 2px rgba(0, 0, 0, 0.55);
+  paint-order: stroke fill;
+}
+
+.ov-minimal .ov-rank {
+  font-size: 72px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* Gradient-clipped top-3 numbers can't take a stroke without it showing through the fill. */
+.ov-minimal .ov-rank-1,
+.ov-minimal .ov-rank-2,
+.ov-minimal .ov-rank-3 {
+  -webkit-text-stroke: 0;
+}
+
+.ov-minimal .ov-cd {
+  opacity: 0.9;
+}

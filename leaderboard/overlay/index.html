@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fansly Rank OBS Overlay - Spicy VTubers</title>
+<meta name="description" content="Free OBS browser-source overlay showing your live Fansly leaderboard rank, rank movement, history and month countdown. No login needed.">
+<link rel="canonical" href="https://spicyvtubers.com/leaderboard/overlay/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spicy VTubers">
+<meta property="og:title" content="Fansly Rank OBS Overlay - Spicy VTubers">
+<meta property="og:description" content="Free OBS browser-source overlay showing your live Fansly leaderboard rank, rank movement, history and month countdown. No login needed.">
+<meta property="og:url" content="https://spicyvtubers.com/leaderboard/overlay/">
+<meta property="og:image" content="https://spicyvtubers.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Spicy_VTubers">
+<meta name="twitter:title" content="Fansly Rank OBS Overlay - Spicy VTubers">
+<meta name="twitter:description" content="Free OBS browser-source overlay showing your live Fansly leaderboard rank, rank movement, history and month countdown. No login needed.">
+<meta name="twitter:image" content="https://spicyvtubers.com/og-spicy.png">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/minstyle244.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-titles">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/spicyvtubers.webp" alt="Spicy VTubers logo" width="40" height="40">
+        <span class="brand-name">Spicy <span class="brand-accent">VTubers</span></span>
+      </a>
+      <p class="tagline">Index of VTubers and their Spicy Accounts</p>
+    </div>
+
+    <div class="header-controls" id="header-controls">
+      <div class="get-extension-wrap" id="get-extension-wrap">
+        <button type="button" class="get-extension-btn" id="get-extension-btn" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg>
+          <span>Extension</span>
+          <svg class="get-extension-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="get-extension-menu" id="get-extension-menu" hidden>
+          <a class="get-extension-option" id="get-extension-chrome" data-browser="chrome" href="#" aria-disabled="true">
+            <span>Chrome</span>
+            <span class="get-extension-version"></span>
+          </a>        
+          <a class="get-extension-option" id="get-extension-firefox" data-browser="firefox" href="#" aria-disabled="true">
+            <span>Firefox</span>
+            <span class="get-extension-version"></span>
+          </a>        
+        </div>
+      </div>
+
+      <div class="header-actions" id="header-actions">
+        <div class="fansly-nav-wrap" id="fansly-nav-wrap">
+  <button type="button" class="header-index-btn fansly-nav-btn" id="fansly-nav-btn" aria-haspopup="true" aria-expanded="false">
+    <img src="/fansly.svg" alt="" aria-hidden="true">
+    <span>Fansly</span>
+    <svg class="fansly-nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+  </button>
+  <div class="fansly-nav-menu" id="fansly-nav-menu" hidden>
+    <a class="fansly-nav-option" href="/insights/">Insights</a><a class="fansly-nav-option is-active" href="/leaderboard/" aria-current="page">Leaderboard</a><a class="fansly-nav-option" href="/fansly/topvtubers/">Top VTubers</a><a class="fansly-nav-option" href="/fansly/topstreamers/">Top Streamers</a>
+  </div>
+</div>
+        <div class="header-search-wrap" id="header-search-wrap">
+  <button type="button" class="header-index-btn header-search-btn" id="header-search-btn" aria-haspopup="true" aria-expanded="false" title="Search creators">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+    <span>Search</span>
+  </button>
+  <div class="page-search-panel" id="page-search-panel" hidden>
+    <div class="page-search-input-wrap">
+      <svg class="page-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/>
+      </svg>
+      <input type="search" id="page-search-input" class="page-search-input" placeholder="Search creators…" aria-label="Search creators" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="page-search-results" id="page-search-results" hidden></div>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page leaderboard-page overlay-page">
+  <section class="leaderboard-card">
+    <div class="leaderboard-title-row">
+      <h1 class="leaderboard-title">Fansly Rank OBS Overlay</h1>
+      <a class="leaderboard-title-link" href="/leaderboard/">Leaderboard</a>
+    </div>
+    <p class="leaderboard-intro">Show your Fansly leaderboard position on stream. Pick an account, style it, then add the link to OBS as a Browser Source. No Fansly login needed: ranks come from Spicy VTubers' leaderboard tracking and refresh about every 15 minutes (top 500 only).</p>
+    <div class="overlay-layout">
+      <form class="overlay-controls" id="overlay-form" autocomplete="off" onsubmit="return false">
+        <div class="overlay-field">
+          <label class="overlay-label" for="overlay-search">Fansly account</label>
+          <div class="overlay-selected" id="overlay-selected" hidden></div>
+          <div class="overlay-picker">
+            <div class="leaderboard-search-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+              <input type="search" id="overlay-search" class="leaderboard-search overlay-search" placeholder="Loading accounts…" aria-label="Search Fansly accounts" aria-controls="overlay-results" spellcheck="false" disabled>
+            </div>
+            <div class="overlay-results" id="overlay-results" role="listbox" hidden></div>
+          </div>
+        </div>
+        <fieldset class="overlay-field overlay-styles">
+          <legend class="overlay-label">Style</legend>
+          <label class="overlay-style-tile"><input type="radio" name="style" value="pill" checked><span><b>Pill</b><small>Compact single line</small></span></label>
+          <label class="overlay-style-tile"><input type="radio" name="style" value="card"><span><b>Card</b><small>Panel with rank, movement, history</small></span></label>
+          <label class="overlay-style-tile"><input type="radio" name="style" value="minimal"><span><b>Minimal</b><small>Big outlined number, no panel</small></span></label>
+        </fieldset>
+        <div class="overlay-field-row">
+          <div class="overlay-field">
+            <label class="overlay-label" for="overlay-move">Movement badge</label>
+            <select id="overlay-move" name="move" class="overlay-input">
+              <option value="day" selected>Last 24 hours</option>
+              <option value="last">Last update</option>
+              <option value="off">Hidden</option>
+            </select>
+          </div>
+          <div class="overlay-field">
+            <label class="overlay-label" for="overlay-spark">Rank history line</label>
+            <select id="overlay-spark" name="spark" class="overlay-input">
+              <option value="day" selected>Last 24 hours</option>
+              <option value="week">Last 7 days</option>
+              <option value="month">Whole month</option>
+              <option value="off">Hidden</option>
+            </select>
+          </div>
+        </div>
+        <div class="overlay-field-row">
+          <div class="overlay-field">
+            <label class="overlay-label" for="overlay-title">Title text</label>
+            <input type="text" id="overlay-title" name="title" class="overlay-input" value="Rank" maxlength="40" placeholder="(no title)">
+          </div>
+          <div class="overlay-field">
+            <label class="overlay-label" for="overlay-accent">Accent colour</label>
+            <div class="overlay-inline">
+              <input type="color" id="overlay-accent" name="accent" class="overlay-color" value="#2698f5">
+              <button type="button" class="leaderboard-filter-btn" id="overlay-accent-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="overlay-field-row">
+          <div class="overlay-field">
+            <label class="overlay-label" for="overlay-scale">Size <output id="overlay-scale-value" for="overlay-scale">100%</output></label>
+            <input type="range" id="overlay-scale" name="scale" min="0.5" max="3" step="0.1" value="1">
+          </div>
+          <div class="overlay-field">
+            <span class="overlay-label">Countdown</span>
+            <label class="overlay-check"><input type="checkbox" id="overlay-cd" name="cd" checked> Show time left in the month</label>
+          </div>
+        </div>
+      </form>
+      <div class="overlay-output">
+        <div class="overlay-preview" id="overlay-preview">
+          <p class="overlay-preview-empty" id="overlay-preview-empty">Pick an account to preview the overlay.</p>
+          <iframe id="overlay-frame" class="overlay-frame" title="Overlay preview" hidden></iframe>
+        </div>
+        <div class="overlay-demo" id="overlay-demo" hidden>
+          <span class="overlay-demo-label">Preview rank change</span>
+          <button type="button" class="leaderboard-filter-btn" data-demo="up">▲ Up</button>
+          <button type="button" class="leaderboard-filter-btn" data-demo="down">▼ Down</button>
+        </div>
+        <label class="overlay-label" for="overlay-url">OBS Browser Source URL</label>
+        <div class="overlay-url-row">
+          <input type="text" id="overlay-url" class="overlay-input overlay-url" readonly placeholder="Pick an account first">
+          <button type="button" class="overlay-btn overlay-btn-primary" id="overlay-copy" disabled>Copy</button>
+          <a class="overlay-btn" id="overlay-open" target="_blank" rel="noopener" aria-disabled="true">Open</a>
+        </div>
+        <p class="overlay-size" id="overlay-size"></p>
+        <ol class="overlay-steps">
+          <li>In OBS, add a <b>Browser</b> source to your scene.</li>
+          <li>Paste the URL above and set the width and height to the suggested size.</li>
+          <li>Leave the custom CSS empty; the overlay background is already transparent.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer">
+  <p class="back-to-index"><a href="/">← All Creators</a></p>
+  <button type="button" class="criteria-toggle-btn" id="criteria-toggle-btn" aria-expanded="false" aria-controls="criteria-content">
+    <span>Index criteria</span>
+    <svg class="criteria-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+  </button>
+  <p class="criteria-content" id="criteria-content" style="line-height: 1.45;" hidden></p>
+  <template id="criteria-content-template">
+X (Twitter) or Bluesky account<br>
+Streamed as a VTuber on at least one platform (SFW or NSFW)<br>
+Created or plan to create spicy audio, livestreams or IRL content on<br>
+Fansly, OnlyFans, Rplay, Joystick or Patreon
+</template>
+  <p class="site-stats" id="site-stats"></p>
+  <p>Not affiliated with any platform<br> Contact: <a href="https://x.com/spicy_vtubers">@Spicy_VTubers</a></p>
+</footer>
+
+<script src="/minscript244.js"></script>
+<script>window.initLeaderboardOverlay();</script>
+</body>
+</html>
