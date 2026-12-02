@@ -2467,6 +2467,17 @@
   }
 
   
+  let leaderboardLastTouchTs = 0;
+  ["touchstart", "touchend"].forEach((type) =>
+    document.addEventListener(type, () => { leaderboardLastTouchTs = Date.now(); }, { capture: true, passive: true }));
+  const leaderboardIgnoreTouchPlugin = {
+    id: "lbIgnoreTouch",
+    beforeEvent(chart, args) {
+      if (args.event.type !== "mouseout" && Date.now() - leaderboardLastTouchTs < 1000) return false;
+    },
+  };
+
+  
   const leaderboardEndpointPlugin = {
     id: "lbEndpointAvatars",
     afterDatasetsDraw(chart) {
@@ -2581,12 +2592,12 @@
       },
     };
     
-    if (window.matchMedia && window.matchMedia("(hover: none)").matches) options.events = [];
+    options.events = ["mousemove", "mouseout", "click"];
     return new Chart(canvas, {
       type: "line",
       data: { datasets },
       options,
-      plugins: [leaderboardEndpointPlugin],
+      plugins: [leaderboardEndpointPlugin, leaderboardIgnoreTouchPlugin],
     });
   }
 
