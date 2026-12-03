@@ -25,6 +25,7 @@ body {
 
 .ov {
   --accent: #2698f5;
+  --panel-a: 1; 
   display: inline-flex;
   flex-direction: column;
   gap: 6px;
@@ -305,10 +306,14 @@ body {
 .ov-card {
   padding: 14px 18px;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(28, 20, 32, 0.88), rgba(15, 10, 18, 0.88));
-  border: 1px solid rgba(243, 233, 240, 0.12);
+  background: linear-gradient(
+    135deg,
+    rgba(28, 20, 32, calc(0.88 * var(--panel-a))),
+    rgba(15, 10, 18, calc(0.88 * var(--panel-a)))
+  );
+  border: 1px solid rgba(243, 233, 240, calc(0.12 * var(--panel-a)));
   border-left: 4px solid var(--accent);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, calc(0.35 * var(--panel-a)));
 }
 
 
@@ -319,9 +324,9 @@ body {
   min-width: 0;
   padding: 8px 18px 8px 8px;
   border-radius: 999px;
-  background: rgba(15, 10, 18, 0.85);
-  border: 1px solid rgba(243, 233, 240, 0.12);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  background: rgba(15, 10, 18, calc(0.85 * var(--panel-a)));
+  border: 1px solid rgba(243, 233, 240, calc(0.12 * var(--panel-a)));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, calc(0.35 * var(--panel-a)));
 }
 
 .ov-pill .ov-title {
@@ -352,6 +357,19 @@ body {
 .ov-pill .ov-spark {
   width: 80px;
   height: 24px;
+}
+
+
+.ov-clear .ov-title,
+.ov-clear .ov-cd,
+.ov-clear .ov-unranked {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.ov-clear .ov-rank,
+.ov-clear .ov-move,
+.ov-clear .ov-spark {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
 }
 
 
@@ -414,6 +432,7 @@ body {
     accent: /^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(params.get("accent") || "") ? `#${params.get("accent")}` : null,
     title: params.has("title") ? params.get("title").slice(0, 40) : DEFAULT_TITLE,
     scale: Math.min(3, Math.max(0.5, Number(params.get("scale")) || 1)),
+    bg: Math.min(100, Math.max(0, Math.round(Number(params.get("bg"))) || 0)),
   };
 
   let state = null; 
@@ -425,6 +444,11 @@ body {
   root.className = `ov ov-${config.style}`;
   if (config.accent) root.style.setProperty("--accent", config.accent);
   if (config.scale !== 1) root.style.zoom = String(config.scale);
+  if (config.bg && config.style !== "minimal") {
+    root.style.setProperty("--panel-a", String(1 - config.bg / 100));
+    
+    if (config.bg >= 50) root.classList.add("ov-clear");
+  }
 
   
   function escapeHtml(str) {
