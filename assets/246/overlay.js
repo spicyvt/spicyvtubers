@@ -77,7 +77,7 @@ function leaderboardAvatarHtml(entry, extraClass = "") {
 }
 const OVERLAY_VIEW_PATH = "/leaderboard/overlay/view/";
 const OVERLAY_CURRENT_URL = `${LEADERBOARD_BASE}current.json`;
-const OVERLAY_DEFAULTS = { style: "pill", move: "day", spark: "day", cd: "1", accent: "#2698f5", title: "Rank", scale: "1", bg: "0" };
+const OVERLAY_DEFAULTS = { style: "pill", move: "day", spark: "day", cd: "1", accent: "#2698f5", title: "Rank", scale: "1", bg: "0", align: "fixed" };
 const OVERLAY_MAX_RESULTS = 8;
 
 
@@ -147,6 +147,7 @@ async function initLeaderboardOverlayPage() {
     bg: document.getElementById("overlay-bg"),
     bgValue: document.getElementById("overlay-bg-value"),
     bgField: document.getElementById("overlay-bg-field"),
+    alignField: document.getElementById("overlay-align-field"),
     frame: document.getElementById("overlay-frame"),
     previewEmpty: document.getElementById("overlay-preview-empty"),
     url: document.getElementById("overlay-url"),
@@ -176,6 +177,8 @@ async function initLeaderboardOverlayPage() {
       scale: String(Number(dom.scale.value)),
       
       bg: f.style.value === "minimal" ? OVERLAY_DEFAULTS.bg : String(Number(dom.bg.value)),
+      
+      align: f.style.value === "pill" ? f.align.value : OVERLAY_DEFAULTS.align,
     };
     const params = new URLSearchParams();
     if (selected) params.set("id", selected.accountId);
@@ -195,6 +198,7 @@ async function initLeaderboardOverlayPage() {
     setSelect(f.style, initialParams.get("style"));
     setSelect(f.move, initialParams.get("move"));
     setSelect(f.spark, initialParams.get("spark"));
+    setSelect(f.align, initialParams.get("align"));
     if (initialParams.get("cd") === "0") f.cd.checked = false;
     if (initialParams.has("title")) f.title.value = initialParams.get("title").slice(0, 40);
     const accent = initialParams.get("accent");
@@ -209,6 +213,7 @@ async function initLeaderboardOverlayPage() {
     dom.scaleValue.textContent = `${Math.round(Number(dom.scale.value) * 100)}%`;
     dom.bgValue.textContent = `${Number(dom.bg.value)}%`;
     dom.bgField.hidden = dom.form.elements.style.value === "minimal";
+    if (dom.alignField) dom.alignField.hidden = dom.form.elements.style.value !== "pill";
     const params = optionParams();
     const query = params.toString();
     history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
