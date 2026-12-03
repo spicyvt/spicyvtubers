@@ -490,7 +490,7 @@ body {
   function moveHtml(m, fadeIn) {
     if (!m) return "";
     const fade = fadeIn ? " ov-move-in" : "";
-    if (m.delta === 0) return `<span class="ov-move${fade}">No change <small>${m.label}</small></span>`;
+    if (m.delta === 0) return `<span class="ov-move${fade}" title="No change">– <small>${m.label}</small></span>`;
     const up = m.delta > 0;
     return `<span class="ov-move${fade} ${up ? "is-up" : "is-down"}">${up ? "▲" : "▼"}${Math.abs(m.delta)} <small>${m.label}</small></span>`;
   }
