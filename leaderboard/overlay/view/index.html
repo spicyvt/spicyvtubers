@@ -99,6 +99,15 @@ body {
   opacity: 0.5;
 }
 
+.ov-rank-out .ov-rank-num {
+  position: relative;
+}
+
+.ov-rank-plus {
+  position: absolute;
+  left: 100%;
+}
+
 .ov-move {
   display: inline-flex;
   align-items: baseline;
@@ -354,6 +363,11 @@ body {
   font-size: 12px;
 }
 
+
+.ov-pill:has(> .ov-main:last-child) {
+  padding-right: 12px;
+}
+
 .ov-pill:not(:has(.ov-title)) {
   padding-left: 18px;
 }
@@ -364,7 +378,10 @@ body {
 
 
 .ov-pill .ov-main {
-  justify-content: center;
+  display: grid;
+  grid-template-columns: var(--pill-cols, auto auto);
+  min-width: 0; 
+  justify-items: end;
   gap: 10px;
 }
 
@@ -421,6 +438,12 @@ body {
 
 .ov-minimal .ov-cd {
   opacity: 0.9;
+}
+
+
+.ov-probe,
+.ov-probe * {
+  animation: none !important;
 }</style>
 </head>
 <body>
@@ -582,7 +605,9 @@ body {
   }
 
   
-  const UNRANKED_HTML = '<span class="ov-rank ov-rank-out"><span class="ov-rank-hash">#</span><span class="ov-rank-num">500+</span></span>';
+  
+  const UNRANKED_HTML =
+    '<span class="ov-rank ov-rank-out"><span class="ov-rank-hash">#</span><span class="ov-rank-num">500<span class="ov-rank-plus">+</span></span></span>';
 
   const rankNumHtml = (rank, extra) =>
     `<span class="ov-rank-num${rank <= 3 ? ` ov-rank-${rank}` : ""}${extra || ""}">${rank}</span>`;
@@ -624,7 +649,8 @@ body {
       flashHtml({ from: null, to: 500 }, 500),
     ];
     const probe = document.createElement("div");
-    probe.className = root.className;
+    
+    probe.className = `${root.className} ov-probe`;
     probe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none";
     probe.innerHTML =
       badges.map((b) => `<div class="ov-main">${rankMarkup(500, null)}${b}</div>`).join("") +
@@ -636,6 +662,10 @@ body {
     root.style.setProperty("--main-w", `${Math.ceil(widest(".ov-main"))}px`);
     root.style.setProperty("--main-h", `${Math.ceil(widest(".ov-main", "height"))}px`);
     root.style.setProperty("--cd-w", `${Math.ceil(widest(".ov-cd"))}px`);
+    
+    const rankW = `${Math.ceil(widest(".ov-rank"))}px`;
+    
+    root.style.setProperty("--pill-cols", config.move === "off" ? rankW : `${rankW} ${Math.ceil(widest(".ov-move"))}px`);
     probe.remove();
   }
 
