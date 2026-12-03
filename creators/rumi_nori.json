@@ -1,0 +1,100 @@
+{
+    "bio": "Cute Femboy V-Tuber uwu",
+    "twitch": {
+        "id": "1507434338",
+        "login": "rumi_nori",
+        "displayName": "Rumi_Nori",
+        "createdAt": "2026-06-03T00:20:38.795363Z",
+        "updatedAt": "2026-10-22T23:33:26.673372Z",
+        "description": "Cute Femboy V-Tuber uwu",
+        "primaryColorHex": "D66CD6",
+        "followers": {
+            "totalCount": 121
+        },
+        "follows": {
+            "totalCount": 54
+        },
+        "roles": {
+            "isPartner": false,
+            "isAffiliate": true
+        },
+        "lastBroadcast": {
+            "startedAt": "2026-11-29T10:58:50.29649Z"
+        },
+        "profileImageUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/2fafb522-42ea-4d17-b9cf-53e8858b0a1e-profile_image-300x300.png",
+        "fetchedAt": "2026-12-03T07:02:12Z"
+    },
+    "youtube": {
+        "id": "UCjjyZUv8TokVhQgBwIiNbDQ",
+        "handle": "RumiNoriUwU",
+        "title": "Rumi Nori",
+        "description": "",
+        "channelUrl": "https://www.youtube.com/channel/UCjjyZUv8TokVhQgBwIiNbDQ",
+        "keywords": "",
+        "profileImageUrl": "https://yt3.googleusercontent.com/qdpujTZv4vZgTSX-f5W9WG24BYZmClGgqvuDqMxik60vfc-aQ-C-BPQy_72s7BnchZ4WbHOy8w=h300",
+        "subscriberCountText": "56 subscribers",
+        "videoCountText": "20 videos",
+        "fetchedAt": "2026-12-03T07:02:13Z"
+    },
+    "twitter": {
+        "ruminoriuwu": {
+            "id": null,
+            "handle": "ruminoriuwu",
+            "displayName": "🧡 Rumi Nori Corgi V-Tuber 🩷",
+            "description": "Cute Femboy V-Tuber\n\nhttps://t.co/BktPP4bCvT",
+            "profileImageUrl": "https://pbs.twimg.com/profile_images/2063527332078587904/fc2Mcti-_400x400.jpg",
+            "followersCount": null,
+            "followingCount": null,
+            "postsCount": null,
+            "accountCreatedAt": null,
+            "profileUrl": "https://x.com/ruminoriuwu",
+            "fetchedAt": "2026-12-03T07:02:17Z"
+        }
+    },
+    "fansly": {
+        "id": "968851111970611200",
+        "username": "Rumi_Nori",
+        "displayName": null,
+        "version": 4,
+        "followCount": 6,
+        "statusId": 1,
+        "accountMediaLikes": 4,
+        "postLikes": 4,
+        "about": "Come be naughty with your new favorite Femboy V-Tuber\nCorgi Femboy V-Tuber UwU",
+        "location": "Femboy Cafe",
+        "streaming": {
+            "accountId": "968851111970611200",
+            "channel": {
+                "id": "981859695780192256",
+                "accountId": "968851111970611200",
+                "playbackUrl": "https://8e69c661e048.us-east-1.playback.live-video.net/api/video/v1/us-east-1.862541535858.channel.zaILpjgXtRYQ.m3u8",
+                "chatRoomId": "981861383404544000",
+                "status": 2,
+                "version": 3,
+                "createdAt": 1795587953000,
+                "updatedAt": null,
+                "stream": {
+                    "id": "981859695780192257",
+                    "historyId": "981860122605154305",
+                    "channelId": "981859695780192256",
+                    "accountId": "968851111970611200",
+                    "title": "Corgi Femboy trying something new UwU",
+                    "status": 1,
+                    "viewerCount": 0,
+                    "version": 2,
+                    "createdAt": 1795587953000,
+                    "updatedAt": null,
+                    "lastFetchedAt": 1795588425000,
+                    "startedAt": 1795588055000,
+                    "permissions": {
+                        "permissionFlags": []
+                    }
+                },
+                "arn": null,
+                "ingestEndpoint": null
+            },
+            "enabled": true
+        },
+        "fetchedAt": "2026-12-03T07:02:18Z"
+    }
+}

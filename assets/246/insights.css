@@ -1,0 +1,100 @@
+.insights-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.insights-info-card,
+.insights-graph-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.insights-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.insights-intro {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.insights-tz-note {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin: 0.75rem 0 0;
+}
+
+
+.insights-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.insights-stat {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.insights-stat-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.insights-main-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+
+.insights-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--chip-radius);
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.insights-tab-btn:hover {
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+
+.insights-tab-btn.is-active {
+  background: rgba(38, 152, 245, 0.18);
+  border-color: transparent;
+  color: #7cc4fb;
+}
+
+.insights-empty-message {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+}
+
+
+.insights-heatmap-wrap {
+  height: 340px;
+  margin-bottom: 1.5rem;
+}
+
+.insights-bar-wrap {
+  height: 220px;
+}

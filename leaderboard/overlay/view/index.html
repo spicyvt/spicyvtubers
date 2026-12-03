@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Fansly Rank Overlay - Spicy VTubers</title>
-<style>:root {
+<link rel="preload" href="/assets/246/overlay-font.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"SV Overlay";font-weight:100 900;font-display:block;src:url(/assets/246/overlay-font.woff2) format("woff2")}:root {
   color-scheme: dark;
 }
 
@@ -18,7 +19,8 @@ body {
 
 body {
   padding: 12px;
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  
+  font-family: "SV Overlay", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
   color: #f3e9f0;
   -webkit-font-smoothing: antialiased;
 }
@@ -52,6 +54,8 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: var(--main-w, 0);
+  min-height: var(--main-h, 0);
 }
 
 .ov-rank {
@@ -91,10 +95,8 @@ body {
   background-image: linear-gradient(135deg, #fdba74, #b45309);
 }
 
-.ov-unranked {
-  font-size: 30px;
-  font-weight: 800;
-  opacity: 0.85;
+.ov-rank-out {
+  opacity: 0.5;
 }
 
 .ov-move {
@@ -107,6 +109,20 @@ body {
   font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.ov-arrow {
+  display: inline-block;
+  align-self: center;
+  width: 0.7em;
+  height: 0.6em;
+  margin-right: -2px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.ov-move.is-down .ov-arrow {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
 .ov-move small {
@@ -144,6 +160,7 @@ body {
 }
 
 .ov-cd {
+  min-width: var(--cd-w, 0);
   font-size: 12px;
   font-weight: 600;
   opacity: 0.75;
@@ -345,8 +362,10 @@ body {
   font-size: 30px;
 }
 
-.ov-pill .ov-unranked {
-  font-size: 20px;
+
+.ov-pill .ov-main {
+  justify-content: center;
+  gap: 10px;
 }
 
 .ov-pill .ov-move {
@@ -361,8 +380,7 @@ body {
 
 
 .ov-clear .ov-title,
-.ov-clear .ov-cd,
-.ov-clear .ov-unranked {
+.ov-clear .ov-cd {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
@@ -416,7 +434,10 @@ body {
   const DAY = 24 * HOUR;
   const STYLES = ["pill", "card", "minimal"];
   const MOVES = ["day", "last", "off"];
+  const MOVE_LABELS = { day: "24h", last: "last update" };
   const SPARKS = { day: DAY, week: 7 * DAY, month: Infinity, off: 0 };
+  const SPARK_W = 200;
+  const SPARK_H = 34;
   const DEFAULT_TITLE = "Rank";
 
   const root = document.getElementById("ov");
@@ -479,7 +500,6 @@ body {
     return {
       rank: row ? Number(row.rank) : null,
       history: Array.isArray(history) ? history.filter((p) => Array.isArray(p) && p.length >= 2) : [],
-      startAt: Date.parse(current.startAt) || null,
       endsAt: Date.parse(current.endsAt) || null,
     };
   }
@@ -499,24 +519,26 @@ body {
     if (config.move === "off" || s.rank == null || s.history.length === 0) return null;
     const latestTs = s.history[s.history.length - 1][0];
     let baseline;
-    let label;
+    const label = MOVE_LABELS[config.move];
     if (config.move === "last") {
       baseline = s.history.length > 1 ? s.history[s.history.length - 2][1] : null;
-      label = "last update";
     } else {
       baseline = rankAt(s.history, latestTs - DAY);
-      label = "24h";
     }
     if (baseline == null) return null;
     return { delta: baseline - s.rank, label };
   }
+
+  
+  
+  const ARROW = '<span class="ov-arrow" aria-hidden="true"></span>';
 
   function moveHtml(m, fadeIn) {
     if (!m) return "";
     const fade = fadeIn ? " ov-move-in" : "";
     if (m.delta === 0) return `<span class="ov-move${fade}" title="No change">– <small>${m.label}</small></span>`;
     const up = m.delta > 0;
-    return `<span class="ov-move${fade} ${up ? "is-up" : "is-down"}">${up ? "▲" : "▼"}${Math.abs(m.delta)} <small>${m.label}</small></span>`;
+    return `<span class="ov-move${fade} ${up ? "is-up" : "is-down"}">${ARROW}${Math.abs(m.delta)} <small>${m.label}</small></span>`;
   }
 
   
@@ -536,31 +558,31 @@ body {
     const ranks = points.map((p) => p[1]);
     const best = Math.min(...ranks);
     const worst = Math.max(...ranks);
-    const W = 200;
-    const H = 34;
+    const W = SPARK_W;
+    const H = SPARK_H;
     const x = (ts) => (t1 === t0 ? W : ((ts - t0) / (t1 - t0)) * W);
     const y = (r) => (worst === best ? H / 2 : 2 + ((r - best) / (worst - best)) * (H - 4));
     const d = points.map(([ts, r], i) => `${i ? "L" : "M"}${x(ts).toFixed(1)} ${y(r).toFixed(1)}`).join(" ");
     return `<svg class="ov-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
   }
 
+  
   function formatSpan(ms) {
     const mins = Math.max(0, Math.floor(ms / 60000));
-    const d = Math.floor(mins / 1440);
-    const h = Math.floor((mins % 1440) / 60);
-    const m = mins % 60;
-    if (d > 0) return `${d}d ${h}h`;
-    if (h > 0) return `${h}h ${m}m`;
-    return `${m}m`;
+    const hours = Math.floor(mins / 60);
+    if (hours >= 48) return `${Math.floor(hours / 24)}d`;
+    if (hours > 0) return `${hours}h`;
+    return `${mins}m`;
   }
 
   function countdownText(s) {
-    if (!config.countdown) return "";
+    if (!config.countdown || !s.endsAt) return "";
     const now = Date.now();
-    if (s.startAt && now < s.startAt) return `Starts in ${formatSpan(s.startAt - now)}`;
-    if (s.endsAt && now < s.endsAt) return `Ends in ${formatSpan(s.endsAt - now)}`;
-    return "";
+    return now < s.endsAt ? `Ends in ${formatSpan(s.endsAt - now)}` : "Ended";
   }
+
+  
+  const UNRANKED_HTML = '<span class="ov-rank ov-rank-out"><span class="ov-rank-hash">#</span><span class="ov-rank-num">500+</span></span>';
 
   const rankNumHtml = (rank, extra) =>
     `<span class="ov-rank-num${rank <= 3 ? ` ov-rank-${rank}` : ""}${extra || ""}">${rank}</span>`;
@@ -586,11 +608,40 @@ body {
     const up = change.dir ? change.dir === "up" : change.from == null || change.from > rank;
     const delta = change.from != null && change.from !== rank ? Math.abs(change.from - rank) : "";
     const label = change.from == null && up ? "New" : "Now";
-    return `<span class="ov-move ov-flash ${up ? "is-up" : "is-down"}">${up ? "▲" : "▼"}${delta} <small>${label}</small></span>`;
+    return `<span class="ov-move ov-flash ${up ? "is-up" : "is-down"}">${ARROW}${delta} <small>${label}</small></span>`;
+  }
+
+  
+  
+  
+  let slotsSized = false;
+  function sizeSlots() {
+    if (slotsSized) return;
+    slotsSized = true;
+    const badges = config.move === "off" ? [""] : [
+      moveHtml({ delta: 499, label: MOVE_LABELS[config.move] }),
+      flashHtml({ from: 999, to: 500 }, 500),
+      flashHtml({ from: null, to: 500 }, 500),
+    ];
+    const probe = document.createElement("div");
+    probe.className = root.className;
+    probe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none";
+    probe.innerHTML =
+      badges.map((b) => `<div class="ov-main">${rankMarkup(500, null)}${b}</div>`).join("") +
+      `<div class="ov-main">${UNRANKED_HTML}</div>` +
+      (config.countdown ? '<div class="ov-cd">Ends in 30d</div><div class="ov-cd">Ends in 47h</div><div class="ov-cd">Ends in 59m</div>' : "");
+    document.body.appendChild(probe);
+    const widest = (sel, dim = "width") =>
+      Math.max(0, ...Array.from(probe.querySelectorAll(sel), (el) => el.getBoundingClientRect()[dim]));
+    root.style.setProperty("--main-w", `${Math.ceil(widest(".ov-main"))}px`);
+    root.style.setProperty("--main-h", `${Math.ceil(widest(".ov-main", "height"))}px`);
+    root.style.setProperty("--cd-w", `${Math.ceil(widest(".ov-cd"))}px`);
+    probe.remove();
   }
 
   function render() {
     if (!state) return;
+    sizeSlots();
     const s = state;
     const title = config.title ? `<div class="ov-title">${escapeHtml(config.title)}</div>` : "";
     const change = rankChange;
@@ -603,16 +654,17 @@ body {
       settleNext = true;
       animTimer = setTimeout(render, ANIM_MS);
     }
-    const rankHtml = s.rank != null ? rankMarkup(s.rank, change) : '<span class="ov-unranked">Unranked</span>';
+    const rankHtml = s.rank != null ? rankMarkup(s.rank, change) : UNRANKED_HTML;
     const cd = countdownText(s);
-    const spark = s.rank != null ? sparkHtml(s) : "";
+    
+    const spark = config.spark === "off" ? "" : (s.rank != null && sparkHtml(s)) || `<svg class="ov-spark" viewBox="0 0 ${SPARK_W} ${SPARK_H}" preserveAspectRatio="none" aria-hidden="true"></svg>`;
+    
+    const badge = change && s.rank != null && config.move !== "off" ? flashHtml(change, s.rank) : moveHtml(movement(s), settling);
     root.innerHTML =
       title +
-      `<div class="ov-main">${rankHtml}${
-        change && s.rank != null ? flashHtml(change, s.rank) : moveHtml(movement(s), settling)
-      }</div>` +
+      `<div class="ov-main">${rankHtml}${badge}</div>` +
       spark +
-      (cd ? `<div class="ov-cd">${cd}</div>` : "");
+      (config.countdown ? `<div class="ov-cd">${cd || "&nbsp;"}</div>` : "");
     root.hidden = false;
     reportSize();
   }
@@ -664,8 +716,15 @@ body {
     render();
   });
 
-  poll();
-  setInterval(poll, POLL_MS);
+  
+  
+  const fontReady = document.fonts && document.fonts.load
+    ? Promise.race([document.fonts.load('800 16px "SV Overlay"').catch(() => {}), new Promise((r) => setTimeout(r, 5000))])
+    : Promise.resolve();
+  fontReady.then(() => {
+    poll();
+    setInterval(poll, POLL_MS);
+  });
   
   setInterval(render, 30 * 1000);
 })();</script>
