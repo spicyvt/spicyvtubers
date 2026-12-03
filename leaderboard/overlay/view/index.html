@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Fansly Rank Overlay - Spicy VTubers</title>
-<link rel="preload" href="/assets/246/overlay-font.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"SV Overlay";font-weight:100 900;font-display:block;src:url(/assets/246/overlay-font.woff2) format("woff2")}:root {
+<link rel="preload" href="/assets/247/overlay-font.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"SV Overlay";font-weight:100 900;font-display:block;src:url(/assets/247/overlay-font.woff2) format("woff2")}:root {
   color-scheme: dark;
 }
 
@@ -493,7 +493,10 @@ body {
     bg: Math.min(100, Math.max(0, Math.round(Number(params.get("bg"))) || 0)),
     align: null,
   };
-  if (config.style === "pill") config.align = pick(params.get("align"), ["left", "center", "right"], null);
+  if (config.style === "pill") {
+    const align = pick(params.get("align"), ["left", "center", "right", "fixed"], "center");
+    config.align = align === "fixed" ? null : align;
+  }
   let frameW = 0; 
 
   let state = null; 
