@@ -1,0 +1,72 @@
+{
+    "fansly": {
+        "id": "385419400922017792",
+        "username": "Mex_Unveiled",
+        "displayName": "Mex",
+        "version": 13,
+        "followCount": 1938,
+        "statusId": 3,
+        "accountMediaLikes": 12083,
+        "postLikes": 17853,
+        "about": "It's actually just Mex.\nMy journey through VR photography took me here, where I can share my more revealing pieces - but expect very wholesome content📷\n\n🔸CET timezone\n🔸Heavy eastern-EU accent\n🔸Don't expect IRL content\n\nLinks and avatar credits\nhttps://mex-unveiled.carrd.co/",
+        "location": "EU",
+        "streaming": {
+            "accountId": "385419400922017792",
+            "channel": {
+                "id": "705780752796622848",
+                "accountId": "385419400922017792",
+                "playbackUrl": "https://8e69c661e048.us-east-1.playback.live-video.net/api/video/v1/us-east-1.862541535858.channel.OpsDouC75KLA.m3u8",
+                "chatRoomId": "705782318521917440",
+                "status": 2,
+                "version": 100,
+                "createdAt": 1729765604000,
+                "updatedAt": null,
+                "stream": {
+                    "id": "705780752796622849",
+                    "historyId": "980977487603314689",
+                    "channelId": "705780752796622848",
+                    "accountId": "385419400922017792",
+                    "title": "Rare Mex stream? Come play with me!🤍",
+                    "status": 1,
+                    "viewerCount": 9,
+                    "version": 1426,
+                    "createdAt": 1729765604000,
+                    "updatedAt": null,
+                    "lastFetchedAt": 1795384515000,
+                    "startedAt": 1795377618000,
+                    "permissions": {
+                        "permissionFlags": [
+                            {
+                                "id": "958815149274193920",
+                                "streamId": "705780752796622849",
+                                "type": 0,
+                                "flags": 2,
+                                "price": 0,
+                                "metadata": ""
+                            }
+                        ]
+                    }
+                },
+                "arn": null,
+                "ingestEndpoint": null
+            },
+            "enabled": true
+        },
+        "fetchedAt": "2026-12-03T16:12:27Z"
+    },
+    "twitter": {
+        "mex_unveiled": {
+            "id": "1780190698026786816",
+            "handle": "mex_unveiled",
+            "displayName": "Mex",
+            "description": "🔞Yes, it's actually just Mex.\n\nNSFW creator, passionate VR photographer, streamer and lapdance beginner. \nAlways in a good mood!",
+            "profileImageUrl": "https://pbs.twimg.com/profile_images/2024906498548072448/odjWZ4PX_400x400.jpg",
+            "followersCount": 820,
+            "followingCount": 427,
+            "postsCount": 707,
+            "accountCreatedAt": "2024-04-16T11:05:39.000Z",
+            "profileUrl": "https://x.com/Mex_Unveiled",
+            "fetchedAt": "2026-12-03T16:12:56Z"
+        }
+    }
+}
