@@ -21,12 +21,26 @@ function computeRankAxisBounds(worstRank) {
   return { bottom: 500, step: 100 };
 }
 
+
+
+
+const EPOCH_DATE_FORMAT = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+const EPOCH_TIME_FORMAT = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" });
+
+function formatEpoch(format, ms) {
+  try {
+    return format.format(ms);
+  } catch {
+    return "—";
+  }
+}
+
 function formatEpochDate(ms) {
-  return new Date(ms).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  return formatEpoch(EPOCH_DATE_FORMAT, ms);
 }
 
 function formatEpochTime(ms) {
-  return new Date(ms).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  return formatEpoch(EPOCH_TIME_FORMAT, ms);
 }
 
 let chartDefaultsApplied = false;
@@ -155,8 +169,8 @@ function enrichLeaderboardEntry(entry, ctx) {
     fanslyHref,
     followers: typeof stats?.followers === "number" ? stats.followers : null,
     likes: typeof stats?.likes === "number" ? stats.likes : null,
-    lastStartedAt: typeof stats?.lastStartedAt === "number" ? stats.lastStartedAt : null,
-    isLive: Boolean(login && ctx.liveLogins.has(login)),
+    lastStartedAt: typeof stats?.lastStartedAt === "number" && stats.lastStartedAt > 0 ? stats.lastStartedAt : null,
+    statsFetchedAt: typeof stats?.statsFetchedAt === "number" ? stats.statsFetchedAt : null,
     searchText: [parts.name, entry.username, creator?.channel, login].filter(Boolean).join(" ").toLowerCase(),
   };
 }
@@ -166,28 +180,11 @@ function leaderboardAvatarHtml(entry, extraClass = "") {
     ? `<img class="avatar-img" src="/${entry.avatarSrc}" alt="" decoding="async" loading="lazy">`
     : "";
   return (
-    `<span class="lb-avatar${extraClass ? " " + extraClass : ""}${entry.isLive ? " is-live" : ""}" style="--lb-hue:${entry.hue}">` +
+    `<span class="lb-avatar${extraClass ? " " + extraClass : ""}" style="--lb-hue:${entry.hue}">` +
     `<span class="lb-avatar-initials" aria-hidden="true">${escapeHtml(entry.initials)}</span>${img}</span>`
   );
 }
 const TOPCREATORS_DATA_URL = "https://cdn.spicyvtubers.com/fansly/data.json";
-const RELATIVE_TIME_UNITS = [
-  ["year", 365 * 24 * 60 * 60 * 1000],
-  ["month", 30 * 24 * 60 * 60 * 1000],
-  ["week", 7 * 24 * 60 * 60 * 1000],
-  ["day", 24 * 60 * 60 * 1000],
-  ["hour", 60 * 60 * 1000],
-  ["minute", 60 * 1000],
-];
-const relativeTimeFormat = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
-
-function formatRelativeTime(ms) {
-  const diff = ms - Date.now();
-  for (const [unit, unitMs] of RELATIVE_TIME_UNITS) {
-    if (Math.abs(diff) >= unitMs) return relativeTimeFormat.format(Math.round(diff / unitMs), unit);
-  }
-  return relativeTimeFormat.format(0, "minute");
-}
 
 
 async function loadTopCreatorsData() {
@@ -208,13 +205,44 @@ const TOPCREATOR_STAT_ICONS = {
     '<svg class="topcreator-stat-icon" viewBox="0 0 24 24" aria-label="Likes" role="img"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
   lastStreamed:
     '<svg class="topcreator-stat-icon" viewBox="0 0 24 24" aria-label="Last streamed" role="img"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>',
-  avgViewers:
-    '<svg class="topcreator-stat-icon" viewBox="0 0 24 24" aria-label="Average viewers" role="img"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>',
-  maxViewers:
-    '<svg class="topcreator-stat-icon" viewBox="0 0 24 24" aria-label="Peak viewers" role="img"><path fill="currentColor" d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>',
-  streams:
-    '<svg class="topcreator-stat-icon" viewBox="0 0 24 24" aria-label="Streams" role="img"><path fill="currentColor" d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>',
 };
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const LAST_STREAMED_UNITS = [
+  ["year", 365 * DAY_MS],
+  ["month", 30 * DAY_MS],
+  ["week", 7 * DAY_MS],
+];
+const LAST_STREAMED_DAYS = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+const LAST_STREAMED_RELATIVE = new Intl.RelativeTimeFormat(undefined, { numeric: "always" });
+const LAST_STREAMED_DATE = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
+
+
+function formatLastStreamedRelative(ms) {
+  const ago = Math.max(0, Date.now() - ms);
+  for (const [unit, unitMs] of LAST_STREAMED_UNITS) {
+    if (ago >= unitMs) return LAST_STREAMED_RELATIVE.format(-Math.floor(ago / unitMs), unit);
+  }
+  return LAST_STREAMED_DAYS.format(-Math.floor(ago / DAY_MS), "day");
+}
+
+
+function lastStreamedHtml(lastStartedAt, statsFetchedAt) {
+  if (typeof lastStartedAt !== "number") return "—";
+  try {
+    let title = `Last stream started ${LAST_STREAMED_DATE.format(lastStartedAt)}`;
+    if (typeof statsFetchedAt === "number") {
+      title += ` · checked ${LAST_STREAMED_DATE.format(statsFetchedAt)}`;
+    }
+    return `<span title="${escapeHtml(title)}">${escapeHtml(formatLastStreamedRelative(lastStartedAt))}</span>`;
+  } catch {
+    return "—";
+  }
+}
+
+function optionalTimestamp(value) {
+  return typeof value === "number" && value > 0 ? value : null;
+}
 const LEADERBOARD_MAX_SELECTED = 10;
 const LEADERBOARD_INITIAL_TOP_COUNT = 3;
 const LEADERBOARD_COLORS = [
@@ -320,12 +348,11 @@ async function loadLeaderboardData() {
   const dom = leaderboardDom;
   let liveRows;
   try {
-    const [rows, indexedLogins, accounts, statsList, liveLogins] = await Promise.all([
+    const [rows, indexedLogins, accounts, statsList] = await Promise.all([
       fetchLeaderboardLive(),
       loadLeaderboardIndexedLogins(),
       loadAccountsJson(),
       loadTopCreatorsData(),
-      loadLiveLogins(FANSLY_LIVE_URL),
     ]);
     liveRows = rows;
     if (accounts.length === 0) throw new Error("accounts.json unavailable");
@@ -333,7 +360,6 @@ async function loadLeaderboardData() {
       indexedLogins,
       creatorsBySlug: new Map(accounts.map((c) => [c.channelLower, c])),
       statsById: leaderboardStatsById(statsList),
-      liveLogins,
     };
   } catch (err) {
     console.error("Failed to load the leaderboard:", err);
@@ -356,7 +382,6 @@ async function loadLeaderboardData() {
   if (!leaderboardEventsBound) {
     leaderboardEventsBound = true;
     bindLeaderboardEvents(dom);
-    onReturnAfterAway(refreshLeaderboard);
   }
 
   await selectTopRankedLeaderboardEntries();
@@ -376,42 +401,6 @@ function showLeaderboardLoadError() {
     },
     { tag: "p", className: "leaderboard-empty-message" }
   );
-}
-
-
-
-
-async function refreshLeaderboard() {
-  if (!leaderboardCtx || leaderboardEntries.length === 0) return;
-  let liveRows;
-  try {
-    liveRows = await fetchJson(`${leaderboardMonthBase}live.json?t=${Date.now()}`, { cache: "no-store" });
-  } catch (err) {
-    return;
-  }
-  if (!Array.isArray(liveRows) || liveRows.length === 0) return;
-  const [statsList, liveLogins] = await Promise.all([loadTopCreatorsData(), fetchLiveLogins(FANSLY_LIVE_URL).catch(() => null)]);
-  if (statsList) leaderboardCtx.statsById = leaderboardStatsById(statsList);
-  if (liveLogins) leaderboardCtx.liveLogins = liveLogins;
-
-  leaderboardEntries = buildLeaderboardEntries(liveRows, leaderboardCtx);
-  
-  for (const id of Array.from(leaderboardExpanded)) {
-    if (leaderboardEntryById(id)) continue;
-    leaderboardExpanded.delete(id);
-    leaderboardSelected.delete(id);
-    leaderboardColors.delete(id);
-    if (leaderboardHighlightId === id) leaderboardHighlightId = null;
-  }
-  for (const id of Array.from(leaderboardSelected.keys())) leaderboardSelected.set(id, leaderboardEntryById(id));
-
-  renderLeaderboardList();
-  leaderboardExpanded.forEach(updateLeaderboardRowState);
-  leaderboardLoading.forEach(updateLeaderboardRowState);
-  await Promise.all(Array.from(leaderboardExpanded, (id) => ensureLeaderboardHistory(id, { refresh: true })));
-  leaderboardExpanded.forEach(updateLeaderboardRowState);
-  renderLeaderboardLegend();
-  renderLeaderboardGraph();
 }
 
 function bindLeaderboardEvents(dom) {
@@ -528,21 +517,11 @@ function leaderboardStatHtml(className, label, icon, value) {
 function buildLeaderboardRowHtml(entry) {
   const id = escapeHtml(entry.accountId);
   const rankClass = entry.rank <= 3 ? ` lb-rank-top lb-rank-${entry.rank}` : "";
-  
-  let lastStreamedHtml;
-  if (entry.isLive) {
-    lastStreamedHtml = `<span class="topcreator-live"><span class="live-dot" aria-hidden="true"></span>Live now</span>`;
-  } else if (entry.lastStartedAt !== null) {
-    lastStreamedHtml = `<span class="lb-stat-value" title="${escapeHtml(formatStreamTimestamp(entry.lastStartedAt))}">${escapeHtml(
-      formatRelativeTime(entry.lastStartedAt)
-    )}</span>`;
-  } else {
-    lastStreamedHtml = '<span class="lb-stat-value">—</span>';
-  }
   const stats = entry.isIndexed
     ? leaderboardStatHtml("lb-followers", "Followers", TOPCREATOR_STAT_ICONS.followers, entry.followers) +
       leaderboardStatHtml("lb-likes", "Likes", TOPCREATOR_STAT_ICONS.likes, entry.likes) +
-      `<span class="lb-stat lb-last-streamed" title="Last streamed">${TOPCREATOR_STAT_ICONS.lastStreamed}${lastStreamedHtml}</span>`
+      `<span class="lb-stat lb-last-streamed" title="Last streamed">${TOPCREATOR_STAT_ICONS.lastStreamed}` +
+      `<span class="lb-stat-value">${lastStreamedHtml(entry.lastStartedAt, entry.statsFetchedAt)}</span></span>`
     : "";
   return (
     `<div class="lb-row${entry.isIndexed ? " is-indexed" : ""}" role="listitem" data-account-id="${id}">` +
@@ -618,10 +597,8 @@ function updateLeaderboardRowState(accountId) {
 
 
 
-
-function ensureLeaderboardHistory(accountId, { refresh = false } = {}) {
-  const hasCached = leaderboardHistoryCache.has(accountId);
-  if (hasCached && !refresh) return Promise.resolve(leaderboardHistoryCache.get(accountId));
+function ensureLeaderboardHistory(accountId) {
+  if (leaderboardHistoryCache.has(accountId)) return Promise.resolve(leaderboardHistoryCache.get(accountId));
   if (leaderboardHistoryPending.has(accountId)) return leaderboardHistoryPending.get(accountId);
   const url = `${leaderboardMonthBase}${encodeURIComponent(accountId)}.json?t=${Date.now()}`;
   const promise = fetchJson(url, { cache: "no-store" })
@@ -635,7 +612,6 @@ function ensureLeaderboardHistory(accountId, { refresh = false } = {}) {
     })
     .catch((err) => {
       console.error(`Failed to load rank history for ${accountId}:`, err);
-      if (hasCached) return leaderboardHistoryCache.get(accountId);
       leaderboardHistoryFailed.add(accountId);
       return null;
     })
@@ -711,7 +687,7 @@ function buildLeaderboardDetailsHtml(entry) {
   if (entry.fanslyHref) {
     const fanslyText = String(entry.creator?.fansly || entry.username || entry.name).toLowerCase();
     links.push(
-      pillLink(entry.isLive ? "spice-pill is-live-fansly" : "spice-pill", entry.fanslyHref, `Fansly: ${fanslyText}`, "fansly", fanslyText)
+      pillLink("spice-pill", entry.fanslyHref, `Fansly: ${fanslyText}`, "fansly", fanslyText)
     );
   }
   if (entry.creatorHref) {

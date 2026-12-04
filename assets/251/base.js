@@ -38,16 +38,6 @@ const SPICE_PLATFORMS = [
 
 const AVATAR_FOLDERS = { avatarslarge: "avatarsLarge", avatarsx: "avatarsX", avatarsb: "avatarsB" };
 
-
-
-
-
-const LIVE_STATUS_PLATFORMS = [
-  { key: "fansly", jsonUrl: "https://cdn.spicyvtubers.com/fansly/live.json" },
-  { key: "rplay", jsonUrl: "https://cdn.spicyvtubers.com/rplay/live.json" },
-];
-const LIVE_STALE_MS = 24 * 60 * 60 * 1000;
-
 const FETCH_TIMEOUT_MS = 10 * 1000;
 const FETCH_RETRY_DELAY_MS = 400;
 
@@ -85,69 +75,6 @@ function showLoadError(el, message, onRetry, { tag = "span", className = "" } = 
     `<${tag} class="load-error${className ? ` ${className}` : ""}">${escapeHtml(message)} ` +
     `<button type="button" class="load-retry-btn">Retry</button></${tag}>`;
   el.querySelector(".load-retry-btn").addEventListener("click", onRetry, { once: true });
-}
-
-
-
-
-const RETURN_REFRESH_MS = 5 * 60 * 1000;
-function onReturnAfterAway(callback) {
-  let hiddenAt = document.hidden ? Date.now() : null;
-  const markHidden = () => {
-    if (hiddenAt === null) hiddenAt = Date.now();
-  };
-  const checkReturn = () => {
-    if (hiddenAt === null || document.hidden) return;
-    const awayMs = Date.now() - hiddenAt;
-    hiddenAt = null;
-    if (awayMs >= RETURN_REFRESH_MS) callback();
-  };
-  document.addEventListener("visibilitychange", () => (document.hidden ? markHidden() : checkReturn()));
-  window.addEventListener("pagehide", markHidden);
-  window.addEventListener("pageshow", (e) => e.persisted && checkReturn());
-}
-
-
-
-
-async function fetchLiveLogins(jsonUrl) {
-  
-  const data = await fetchJson(`${jsonUrl}?t=${Date.now()}`);
-  if (!Array.isArray(data)) return new Set();
-  const now = Date.now();
-  return new Set(
-    data
-      .filter((entry) => entry && typeof entry.login === "string" && now - entry.startedAt <= LIVE_STALE_MS)
-      .map((entry) => entry.login.toLowerCase())
-  );
-}
-
-
-async function loadLiveLogins(jsonUrl) {
-  try {
-    return await fetchLiveLogins(jsonUrl);
-  } catch (err) {
-    console.error(`Failed to load ${jsonUrl}:`, err);
-    return new Set();
-  }
-}
-
-
-async function loadAllLiveLogins() {
-  const entries = await Promise.all(
-    LIVE_STATUS_PLATFORMS.map(async (platform) => [platform.key, await loadLiveLogins(platform.jsonUrl)])
-  );
-  return Object.fromEntries(entries);
-}
-
-
-
-
-async function refreshAllLiveLogins() {
-  const entries = await Promise.all(
-    LIVE_STATUS_PLATFORMS.map(async (platform) => [platform.key, await fetchLiveLogins(platform.jsonUrl).catch(() => null)])
-  );
-  return Object.fromEntries(entries);
 }
 
 
@@ -518,18 +445,6 @@ async function renderStats() {
   });
 })();
 
-function formatStreamTimestamp(ms) {
-  if (typeof ms !== "number") return "—";
-  return new Date(ms).toLocaleString(undefined, {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
 const LEADERBOARD_BASE = "https://cdn.spicyvtubers.com/fansly/leaderboard/";
 const LEADERBOARD_MONTH_KEY_RE = /^[a-z]{3}_\d{4}$/;
 const LEADERBOARD_MONTH_NAMES = {
@@ -557,5 +472,3 @@ function leaderboardMonthLabel(month) {
   const [mon, year] = month.split("_");
   return `${LEADERBOARD_MONTH_NAMES[mon] || mon} ${year}`;
 }
-
-const FANSLY_LIVE_URL = LIVE_STATUS_PLATFORMS.find((p) => p.key === "fansly").jsonUrl;

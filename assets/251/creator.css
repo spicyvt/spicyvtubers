@@ -309,12 +309,6 @@
   display: block;
 }
 
-.stream-empty-message {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  padding: 0.5rem 0;
-}
-
 
 .stream-tab-btn {
   display: inline-flex;
@@ -352,10 +346,6 @@
   display: block;
 }
 
-.chart-wrap.chart-wrap--viewer {
-  height: 220px;
-}
-
 
 .fansly-stats {
   display: flex;
@@ -371,142 +361,4 @@
 .fansly-stat-label {
   color: var(--text-muted);
   font-weight: 500;
-}
-
-
-
-
-.stream-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.stream-summary-period {
-  flex: 1 1 12rem;
-  min-width: 12rem;
-}
-
-.stream-summary-period-title {
-  margin: 0 0 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
-
-.stream-summary-toggle {
-  padding: 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  font: inherit;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.stream-summary-toggle:hover {
-  color: var(--text);
-}
-
-.stream-summary-period.is-active .stream-summary-toggle {
-  color: #7cc4fb;
-  border-bottom-color: #7cc4fb;
-}
-
-
-.stream-weekday-row {
-  display: flex;
-  gap: 0.35rem;
-  margin-top: 0.6rem;
-}
-
-.stream-weekday-cell {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.1rem;
-  padding: 0.3rem 0.15rem;
-  border-radius: 6px;
-  background: rgba(38, 152, 245, var(--intensity, 0));
-  border: 1px solid var(--border);
-}
-
-.stream-weekday-day {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.stream-weekday-peak {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.stream-weekday-avg {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
-
-.streams-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 0.75rem;
-}
-
-.streams-table th {
-  text-align: left;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  border-bottom: 1px solid var(--border);
-}
-
-.streams-table td {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.85rem;
-  color: var(--text);
-  border-bottom: 1px solid var(--border);
-}
-
-.streams-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.streams-table tbody tr:not(.stream-month-header):hover {
-  background: var(--surface-hover);
-}
-
-.stream-month-header td {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  background: var(--bg-alt);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.stream-row.is-expandable {
-  cursor: pointer;
-}
-
-.stream-row.is-expandable td:first-child::before {
-  content: "▸ ";
-  color: var(--text-muted);
-}
-
-.stream-row.is-expandable.is-open td:first-child::before {
-  content: "▾ ";
-}
-
-.stream-graph-row td {
-  padding: 1rem 0.75rem;
-  background: rgba(255, 255, 255, 0.02);
 }

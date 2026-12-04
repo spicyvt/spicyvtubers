@@ -19,46 +19,6 @@
   max-width: 420px;
 }
 
-.live-filter-btn {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-  gap: 0.4rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--chip-radius);
-  border: 1px solid var(--border);
-  background: var(--bg-alt);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.live-filter-btn[hidden] {
-  display: none;
-}
-
-.live-filter-btn:hover {
-  border-color: #ef4444;
-  color: var(--text);
-}
-
-.live-filter-btn .live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ef4444;
-  flex: 0 0 auto;
-}
-
-.live-filter-btn.is-active {
-  background: rgba(239, 68, 68, 0.18);
-  border-color: transparent;
-  color: #ef4444;
-}
-
 .search-icon {
   position: absolute;
   left: 0.85rem;

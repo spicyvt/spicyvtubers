@@ -572,18 +572,6 @@ a {
 }
 
 
-.spice-pill[class*="is-live-"]::after {
-  content: "";
-  
-  order: -1;
-  flex: 0 0 auto;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ef4444;
-}
-
-
 .spice-pill[data-icon]::before,
 .x-pill[data-icon]::before {
   content: "";

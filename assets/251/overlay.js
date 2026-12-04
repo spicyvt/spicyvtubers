@@ -60,8 +60,8 @@ function enrichLeaderboardEntry(entry, ctx) {
     fanslyHref,
     followers: typeof stats?.followers === "number" ? stats.followers : null,
     likes: typeof stats?.likes === "number" ? stats.likes : null,
-    lastStartedAt: typeof stats?.lastStartedAt === "number" ? stats.lastStartedAt : null,
-    isLive: Boolean(login && ctx.liveLogins.has(login)),
+    lastStartedAt: typeof stats?.lastStartedAt === "number" && stats.lastStartedAt > 0 ? stats.lastStartedAt : null,
+    statsFetchedAt: typeof stats?.statsFetchedAt === "number" ? stats.statsFetchedAt : null,
     searchText: [parts.name, entry.username, creator?.channel, login].filter(Boolean).join(" ").toLowerCase(),
   };
 }
@@ -71,13 +71,13 @@ function leaderboardAvatarHtml(entry, extraClass = "") {
     ? `<img class="avatar-img" src="/${entry.avatarSrc}" alt="" decoding="async" loading="lazy">`
     : "";
   return (
-    `<span class="lb-avatar${extraClass ? " " + extraClass : ""}${entry.isLive ? " is-live" : ""}" style="--lb-hue:${entry.hue}">` +
+    `<span class="lb-avatar${extraClass ? " " + extraClass : ""}" style="--lb-hue:${entry.hue}">` +
     `<span class="lb-avatar-initials" aria-hidden="true">${escapeHtml(entry.initials)}</span>${img}</span>`
   );
 }
 const OVERLAY_VIEW_PATH = "/leaderboard/overlay/view/";
 const OVERLAY_CURRENT_URL = `${LEADERBOARD_BASE}current.json`;
-const OVERLAY_DEFAULTS = { style: "pill", move: "day", spark: "day", cd: "1", accent: "#2698f5", title: "Rank", scale: "1" };
+const OVERLAY_DEFAULTS = { style: "pill", move: "day", spark: "day", cd: "1", accent: "#2698f5", title: "Rank", scale: "1", bg: "0", align: "fixed" };
 const OVERLAY_MAX_RESULTS = 8;
 
 
@@ -97,7 +97,6 @@ async function loadOverlayAccounts() {
     indexedLogins,
     creatorsBySlug: new Map(accounts.map((c) => [c.channelLower, c])),
     statsById: new Map(),
-    liveLogins: new Set(),
   };
   const entries = (Array.isArray(liveRows) ? liveRows : [])
     .filter((e) => e && e.accountId != null)
@@ -144,6 +143,10 @@ async function initLeaderboardOverlayPage() {
     accentReset: document.getElementById("overlay-accent-reset"),
     scale: document.getElementById("overlay-scale"),
     scaleValue: document.getElementById("overlay-scale-value"),
+    bg: document.getElementById("overlay-bg"),
+    bgValue: document.getElementById("overlay-bg-value"),
+    bgField: document.getElementById("overlay-bg-field"),
+    alignField: document.getElementById("overlay-align-field"),
     frame: document.getElementById("overlay-frame"),
     previewEmpty: document.getElementById("overlay-preview-empty"),
     url: document.getElementById("overlay-url"),
@@ -171,6 +174,10 @@ async function initLeaderboardOverlayPage() {
       accent: dom.accent.value.toLowerCase(),
       title: f.title.value.trim(),
       scale: String(Number(dom.scale.value)),
+      
+      bg: f.style.value === "minimal" ? OVERLAY_DEFAULTS.bg : String(Number(dom.bg.value)),
+      
+      align: f.style.value === "pill" ? f.align.value : OVERLAY_DEFAULTS.align,
     };
     const params = new URLSearchParams();
     if (selected) params.set("id", selected.accountId);
@@ -190,16 +197,22 @@ async function initLeaderboardOverlayPage() {
     setSelect(f.style, initialParams.get("style"));
     setSelect(f.move, initialParams.get("move"));
     setSelect(f.spark, initialParams.get("spark"));
+    setSelect(f.align, initialParams.get("align"));
     if (initialParams.get("cd") === "0") f.cd.checked = false;
     if (initialParams.has("title")) f.title.value = initialParams.get("title").slice(0, 40);
     const accent = initialParams.get("accent");
     if (accent && /^[0-9a-f]{6}$/i.test(accent)) dom.accent.value = `#${accent.toLowerCase()}`;
     const scale = Number(initialParams.get("scale"));
     if (scale >= 0.5 && scale <= 3) dom.scale.value = String(scale);
+    const bg = Number(initialParams.get("bg"));
+    if (bg > 0 && bg <= 100) dom.bg.value = String(bg);
   }
 
   function update() {
     dom.scaleValue.textContent = `${Math.round(Number(dom.scale.value) * 100)}%`;
+    dom.bgValue.textContent = `${Number(dom.bg.value)}%`;
+    dom.bgField.hidden = dom.form.elements.style.value === "minimal";
+    if (dom.alignField) dom.alignField.hidden = dom.form.elements.style.value !== "pill";
     const params = optionParams();
     const query = params.toString();
     history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
@@ -240,7 +253,7 @@ async function initLeaderboardOverlayPage() {
     dom.selected.innerHTML =
       `<div class="overlay-entry is-selected">${overlayEntryHtml(selected)}</div>` +
       (selected.rank == null
-        ? '<p class="overlay-note">Not in the current top 500, so the overlay shows "Unranked" until this account ranks.</p>'
+        ? '<p class="overlay-note">Not in the current top 500, so the overlay shows "#500+" until this account ranks.</p>'
         : "");
     dom.selected.hidden = false;
   }
@@ -360,7 +373,9 @@ async function initLeaderboardOverlayPage() {
     if (type !== "sv-overlay-size" || !(width > 0) || !(height > 0)) return;
     dom.frame.style.width = `${width}px`;
     dom.frame.style.height = `${height}px`;
-    const w = Math.ceil(width / 10) * 10;
+    
+    
+    const w = Math.ceil((width + 10) / 10) * 10;
     const h = Math.ceil(height / 10) * 10;
     dom.size.textContent = `Suggested OBS source size: ${w} × ${h}`;
   });

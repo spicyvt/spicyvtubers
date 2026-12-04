@@ -28,9 +28,7 @@ function buildRow(creator) {
         ? profileLink(platform.rootBaseUrl, ...value.split("/"))
         : profileLink(platform.baseUrl, value, ref);
       const text = isPath ? creator.channelLower : value.toLowerCase();
-      const isLive = creator.liveStatus && creator.liveStatus[platform.key];
-      const pillClass = isLive ? `spice-pill is-live-${platform.key}` : "spice-pill";
-      return pillLink(pillClass, href, `${platform.label}: ${text}`, platform.key, text);
+      return pillLink("spice-pill", href, `${platform.label}: ${text}`, platform.key, text);
     })
     .join(" ");
   const otherPills = getOtherLinks(creator)
@@ -68,8 +66,7 @@ function initIndex() {
   const sortToggleBtn = document.getElementById("sort-toggle");
   const loadMoreWrap = document.getElementById("load-more-wrap");
   const loadMoreBtn = document.getElementById("load-more-btn");
-  const liveFilterBtn = document.getElementById("live-filter-btn");
-  if (!tableSection || !thead || !tbody || !searchInput || !platformFilterEl || !sortToggleBtn || !loadMoreWrap || !loadMoreBtn || !liveFilterBtn) return;
+  if (!tableSection || !thead || !tbody || !searchInput || !platformFilterEl || !sortToggleBtn || !loadMoreWrap || !loadMoreBtn) return;
 
   let creators = [];
   let azOrderCreators = [];
@@ -77,9 +74,6 @@ function initIndex() {
   let newestOrderCreators = [];
   let sortMode = "az"; 
   let platformFilter = "all";
-  let liveFilterActive = false;
-  let lastLiveFetchAt = 0;
-  const LIVE_REFETCH_INTERVAL_MS = 60 * 1000;
   let filteredRows = [];
   const INITIAL_ROWS = 50;
   const LOAD_BATCH_SIZE = 200;
@@ -125,47 +119,6 @@ function initIndex() {
     });
     update();
   });
-
-  
-  
-  
-  
-  
-  function applyLiveStatus(liveLoginsByPlatform) {
-    jsonOrderCreators.forEach((creator) => {
-      const prevLiveStatus = creator.liveStatus;
-      const liveStatus = {};
-      let anyLive = false;
-      LIVE_STATUS_PLATFORMS.forEach((platform) => {
-        const logins = liveLoginsByPlatform[platform.key];
-        const isLive = logins ? logins.has(creator.channelLower) : Boolean(prevLiveStatus?.[platform.key]);
-        liveStatus[platform.key] = isLive;
-        if (isLive) anyLive = true;
-      });
-      const changed =
-        !prevLiveStatus || LIVE_STATUS_PLATFORMS.some((platform) => Boolean(prevLiveStatus[platform.key]) !== liveStatus[platform.key]);
-      creator.liveStatus = liveStatus;
-      creator.isLive = anyLive;
-      if (changed) rowCache.delete(creator);
-    });
-    liveFilterBtn.hidden = !jsonOrderCreators.some((creator) => creator.isLive);
-  }
-
-  
-  liveFilterBtn.addEventListener("click", async () => {
-    if (Date.now() - lastLiveFetchAt >= LIVE_REFETCH_INTERVAL_MS) await refreshLiveStatus();
-    liveFilterActive = !liveFilterActive;
-    liveFilterBtn.classList.toggle("is-active", liveFilterActive);
-    liveFilterBtn.setAttribute("aria-pressed", String(liveFilterActive));
-    update();
-  });
-
-  
-  async function refreshLiveStatus() {
-    const liveLoginsByPlatform = await refreshAllLiveLogins();
-    if (Object.values(liveLoginsByPlatform).every(Boolean)) lastLiveFetchAt = Date.now();
-    applyLiveStatus(liveLoginsByPlatform);
-  }
 
   
   function renderInitialRows(data) {
@@ -218,7 +171,6 @@ function initIndex() {
     const query = searchInput.value.trim().toLowerCase();
     return creators.filter((creator) => {
       if (platformFilter !== "all" && !creator[platformFilter]) return false;
-      if (liveFilterActive && !creator.isLive) return false;
       if (query && !creator.searchText.includes(query)) return false;
       return true;
     });
@@ -302,9 +254,8 @@ function initIndex() {
 
   async function init() {
     try {
-      const [data, liveLoginsByPlatform] = await Promise.all([fetchJson("/accounts.json"), refreshAllLiveLogins()]);
+      const data = await fetchJson("/accounts.json");
       if (!Array.isArray(data)) throw new Error("accounts.json unavailable");
-      if (Object.values(liveLoginsByPlatform).every(Boolean)) lastLiveFetchAt = Date.now();
       jsonOrderCreators = data
         .map(normalizeAccount)
         .filter(Boolean)
@@ -331,8 +282,6 @@ function initIndex() {
           .join(" ")
           .toLowerCase();
       });
-
-      applyLiveStatus(liveLoginsByPlatform);
     } catch (err) {
       console.error("Failed to load accounts.json:", err);
       
@@ -349,20 +298,6 @@ function initIndex() {
 
   init();
   renderStats();
-
-  onReturnAfterAway(async () => {
-    if (jsonOrderCreators.length === 0) return;
-    
-    const shown = new Map();
-    filteredRows.forEach((creator) => {
-      const tr = rowCache.get(creator);
-      if (tr?.isConnected) shown.set(creator, tr);
-    });
-    await refreshLiveStatus();
-    shown.forEach((tr, creator) => {
-      if (rowCache.get(creator) !== tr) tr.replaceWith(getOrBuildRow(creator));
-    });
-  });
 }
 
 window.initIndex = initIndex;
