@@ -28,53 +28,28 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/253/base.css">
-<link rel="stylesheet" href="/assets/253/creator.css">
+<link rel="stylesheet" href="/assets/254/base.css">
+<link rel="stylesheet" href="/assets/254/creator.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"ShizukuNyah","url":"https://spicyvtubers.com/c/shizukunyah/","image":"https://spicyvtubers.com/avatarsX/shizukunyah.webp","sameAs":["https://twitch.tv/shizukunyah","https://youtube.com/@shizuzkunyah","https://x.com/shizukunyah","https://x.com/shizuspammies"]}</script>
 </head>
 <body data-slug="shizukunyah" data-fansly-id="584959370362630145">
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="header-titles">
-      <a class="brand" href="/">
-        <img class="brand-mark" src="/spicyvtubers.webp" alt="Spicy VTubers logo" width="40" height="40">
-        <span class="brand-name">Spicy <span class="brand-accent">VTubers</span></span>
-      </a>
-      <p class="tagline">Index of VTubers and their Spicy Accounts</p>
-    </div>
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/spicyvtubers.webp" alt="Spicy VTubers logo" width="40" height="40">
+      <span class="brand-name">Spicy <span class="brand-accent">VTubers</span></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a class="site-nav-link is-active" href="/" aria-current="true">Creators</a>
+    <a class="site-nav-link" href="/leaderboard/">Leaderboard</a>
+    <a class="site-nav-link" href="/fansly/topvtubers/">Top VTubers</a>
+    <a class="site-nav-link" href="/leaderboard/overlay/" aria-label="OBS Overlay"><span class="site-nav-label-full">OBS Overlay</span><span class="site-nav-label-short">Overlay</span></a>
+  </nav>
 
     <div class="header-controls" id="header-controls">
-      <div class="get-extension-wrap" id="get-extension-wrap">
-        <button type="button" class="get-extension-btn" id="get-extension-btn" aria-haspopup="true" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg>
-          <span>Extension</span>
-          <svg class="get-extension-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
-        </button>
-        <div class="get-extension-menu" id="get-extension-menu" hidden>
-          <a class="get-extension-option" id="get-extension-chrome" data-browser="chrome" href="#" aria-disabled="true">
-            <span>Chrome</span>
-            <span class="get-extension-version"></span>
-          </a>        
-          <a class="get-extension-option" id="get-extension-firefox" data-browser="firefox" href="#" aria-disabled="true">
-            <span>Firefox</span>
-            <span class="get-extension-version"></span>
-          </a>        
-        </div>
-      </div>
-
-      <div class="header-actions" id="header-actions">
-        <div class="fansly-nav-wrap" id="fansly-nav-wrap">
-  <button type="button" class="header-index-btn fansly-nav-btn" id="fansly-nav-btn" aria-haspopup="true" aria-expanded="false">
-    <img src="/fansly.svg" alt="" aria-hidden="true">
-    <span>Fansly</span>
-    <svg class="fansly-nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
-  </button>
-  <div class="fansly-nav-menu" id="fansly-nav-menu" hidden>
-    <a class="fansly-nav-option" href="/leaderboard/">Leaderboard</a><a class="fansly-nav-option" href="/fansly/topvtubers/">Top VTubers</a>
-  </div>
-</div>
-        <div class="header-search-wrap" id="header-search-wrap">
+      <div class="header-search-wrap" id="header-search-wrap">
   <button type="button" class="header-index-btn header-search-btn" id="header-search-btn" aria-haspopup="true" aria-expanded="false" title="Search creators">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
     <span>Search</span>
@@ -89,6 +64,22 @@
     <div class="page-search-results" id="page-search-results" hidden></div>
   </div>
 </div>
+      <div class="get-extension-wrap" id="get-extension-wrap">
+        <button type="button" class="get-extension-btn" id="get-extension-btn" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg>
+          <span>Extension</span>
+          <svg class="get-extension-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="get-extension-menu" id="get-extension-menu" hidden>
+          <a class="get-extension-option" id="get-extension-chrome" data-browser="chrome" href="#" aria-disabled="true">
+            <span>Chrome</span>
+            <span class="get-extension-version"></span>
+          </a>
+          <a class="get-extension-option" id="get-extension-firefox" data-browser="firefox" href="#" aria-disabled="true">
+            <span>Firefox</span>
+            <span class="get-extension-version"></span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -124,7 +115,6 @@
 
 
 <footer class="site-footer" id="site-footer">
-  <p class="back-to-index"><a href="/">← All Creators</a></p>
   <button type="button" class="criteria-toggle-btn" id="criteria-toggle-btn" aria-expanded="false" aria-controls="criteria-content">
     <span>Index criteria</span>
     <svg class="criteria-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
@@ -140,8 +130,8 @@ Fansly, OnlyFans, Rplay, Joystick or Patreon
   <p>Not affiliated with any platform<br> Contact: <a href="https://x.com/spicy_vtubers">@Spicy_VTubers</a></p>
 </footer>
 
-<script src="/vendor/chart.umd.min.js"></script><script src="/assets/253/base.js"></script>
-<script src="/assets/253/creator.js"></script>
+<script src="/vendor/chart.umd.min.js"></script><script src="/assets/254/base.js"></script>
+<script src="/assets/254/creator.js"></script>
 <script>window.initCreatorPage();</script>
 </body>
 </html>
