@@ -4649,12 +4649,13 @@
             "twitch": "pankyvt",
             "youtube": "pankyvt_",
             "xHandles": [
-                "pankstervt"
+                "pankstervt",
+                "pankysshrine"
             ],
             "socials": "https://linktr.ee/PankyVtuber",
             "avatar": "avatarsx"
         },
-        "generatedAt": "2026-12-06T14:33:33+00:00"
+        "generatedAt": "2026-12-08T13:42:51+00:00"
     },
     "shibicottonbum": {
         "entry": {
@@ -6886,12 +6887,13 @@
             "twitch": "squishipup",
             "xHandles": [
                 "squishivt",
-                "squishipup"
+                "squishipup",
+                "glorpuppi"
             ],
             "socials": "https://squishivt.carrd.co/",
             "avatar": "avatarsx"
         },
-        "generatedAt": "2026-12-06T14:33:34+00:00"
+        "generatedAt": "2026-12-08T13:42:51+00:00"
     },
     "emuuki": {
         "entry": {
@@ -17216,7 +17218,8 @@
     "luceryne": {
         "entry": {
             "slug": "luceryne",
-            "fansly": "elfilea",
+            "slugold": "elfilea",
+            "fansly": "luceryne",
             "channel": "luceryne",
             "twitch": "luceryne",
             "xHandles": [
@@ -17225,7 +17228,7 @@
             ],
             "avatar": "avatarsx"
         },
-        "generatedAt": "2026-12-06T14:33:31+00:00"
+        "generatedAt": "2026-12-08T13:42:51+00:00"
     },
     "nettonemugaki": {
         "entry": {
@@ -19305,12 +19308,13 @@
             "twitch": "catboat",
             "youtube": "catboaten",
             "xHandles": [
-                "solvavt"
+                "solvavt",
+                "needysolva"
             ],
             "socials": "https://hoo.be/solva",
             "avatar": "avatarsx"
         },
-        "generatedAt": "2026-12-06T14:33:40+00:00"
+        "generatedAt": "2026-12-08T13:42:51+00:00"
     },
     "puppyinu": {
         "entry": {
@@ -22859,11 +22863,12 @@
             "fansly": "ribkity",
             "channel": "ribkity",
             "xHandles": [
-                "ribkity_nsfw"
+                "ribkity_nsfw",
+                "ribkity"
             ],
             "avatar": "avatarsx"
         },
-        "generatedAt": "2026-12-06T14:33:41+00:00"
+        "generatedAt": "2026-12-08T13:42:51+00:00"
     },
     "uwusyko": {
         "entry": {
@@ -25897,5 +25902,36 @@
             "avatar": "avatarsx"
         },
         "generatedAt": "2026-12-06T14:33:43+00:00"
+    },
+    "sawfqtie": {
+        "entry": {
+            "slug": "sawfqtie",
+            "fansly": "sawfpuppy",
+            "channel": "softie",
+            "twitch": "softqtie",
+            "xHandles": [
+                "sawfqtie",
+                "sawfpuppy"
+            ],
+            "socials": "https://linktr.ee/sawfpuppy",
+            "avatar": "avatarsx"
+        },
+        "generatedAt": "2026-12-08T13:42:51+00:00"
+    },
+    "plutobunnivt": {
+        "entry": {
+            "slug": "plutobunnivt",
+            "fansly": "plutobunnivt",
+            "channel": "PlutoBun",
+            "twitch": "plutobunnivt",
+            "youtube": "plutobunnivt",
+            "xHandles": [
+                "plutobunnivt",
+                "plutobunnsfw"
+            ],
+            "socials": "https://linktr.ee/plutobunnivt",
+            "avatar": "avatarsx"
+        },
+        "generatedAt": "2026-12-08T13:42:51+00:00"
     }
 }
