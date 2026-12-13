@@ -44,5 +44,42 @@
             "enabled": true
         },
         "fetchedAt": "2026-11-14T21:40:16Z"
+    },
+    "bio": "I'm not a streamer and don't know how to play games..",
+    "twitch": {
+        "id": "1323968428",
+        "login": "ribkity",
+        "displayName": "ribkity",
+        "createdAt": "2025-06-19T02:36:46.235912Z",
+        "updatedAt": "2026-12-12T14:27:24.397899Z",
+        "description": "I'm not a streamer and don't know how to play games..",
+        "primaryColorHex": null,
+        "followers": {
+            "totalCount": 661
+        },
+        "follows": {
+            "totalCount": 0
+        },
+        "roles": {
+            "isPartner": false,
+            "isAffiliate": false
+        },
+        "lastBroadcast": {
+            "startedAt": "2026-12-12T22:01:33.265273Z"
+        },
+        "profileImageUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/515fbe9f-7387-4a0d-a56f-837fc59dbd12-profile_image-300x300.png",
+        "fetchedAt": "2026-12-13T01:28:05Z"
+    },
+    "youtube": {
+        "id": "UC3aNlZxD93RmUCeJg8_--Hw",
+        "handle": "ribkity",
+        "title": "ribkity",
+        "description": "ok\n",
+        "channelUrl": "https://www.youtube.com/channel/UC3aNlZxD93RmUCeJg8_--Hw",
+        "keywords": "",
+        "profileImageUrl": "https://yt3.googleusercontent.com/0kWj8UFQBN2Jk0nKEMy64gbwXkjS8BzgJjLVn9WiVdowb_kjnF0VCMcdHJS0RtTjEQLpebX_Zw=h300",
+        "subscriberCountText": null,
+        "videoCountText": null,
+        "fetchedAt": "2026-12-13T01:28:51Z"
     }
 }
