@@ -39,6 +39,19 @@
             "accountCreatedAt": null,
             "profileUrl": "https://x.com/danya__vt",
             "fetchedAt": "2026-10-26T14:31:03Z"
+        },
+        "danyaafterdark": {
+            "id": "1938633241268748290",
+            "handle": "danyaafterdark",
+            "displayName": "Danya🔞",
+            "description": "After hours. Rambles and Immersion breaks\n\nVtuber",
+            "profileImageUrl": "https://pbs.twimg.com/profile_images/1962759798115483648/4ZdcN5_Q_400x400.jpg",
+            "followersCount": 30,
+            "followingCount": 25,
+            "postsCount": 94,
+            "accountCreatedAt": "2025-06-27T16:19:27.858Z",
+            "profileUrl": "https://x.com/danyaafterdark",
+            "fetchedAt": "2026-12-18T18:22:36Z"
         }
     },
     "rplay": {
@@ -64,5 +77,18 @@
         "channelImage": "https://pb2.rplay.live/pics/5dfbfa6152f5d2b4bc79c6c44ace1676",
         "streamStartTime": null,
         "fetchedAt": "2026-10-26T15:03:30Z"
+    },
+    "fansly": {
+        "id": "819007952110247936",
+        "username": "DanyaAfterDark",
+        "displayName": "Danya",
+        "version": 3,
+        "followCount": 40,
+        "statusId": 1,
+        "accountMediaLikes": 25,
+        "postLikes": 24,
+        "about": "Your darling catelf at your service, with a lil bit of trickery~ Now after dark~!\n\nSus audios !\n\nhttps://throne.com/danyadark\n\nFaceless , immersion breaks\n",
+        "location": "",
+        "fetchedAt": "2026-12-18T18:22:37Z"
     }
 }
