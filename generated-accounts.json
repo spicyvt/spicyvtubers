@@ -880,7 +880,8 @@
             "kick": "switchyvalva",
             "xHandles": [
                 "switchyvalx",
-                "switchyvalva"
+                "switchyvalva",
+                "switchyvalaudio"
             ],
             "socials": "https://switchyvalaudios.com/",
             "other": [
@@ -890,7 +891,7 @@
             ],
             "avatar": "avatarsx"
         },
-        "generatedAt": "2026-12-08T14:59:26+00:00"
+        "generatedAt": "2026-12-18T15:29:06+00:00"
     },
     "millanoire": {
         "entry": {
@@ -26236,5 +26237,50 @@
             "avatar": "avatarsx"
         },
         "generatedAt": "2026-12-18T00:10:50+00:00"
+    },
+    "wraithwoof": {
+        "entry": {
+            "slug": "wraithwoof",
+            "fansly": "wraithwoof",
+            "channel": "WraithWoof",
+            "twitch": "wraithwoof",
+            "youtube": "woofwraithwoof",
+            "xHandles": [
+                "wraithwoof"
+            ],
+            "socials": "https://wraithwoof.carrd.co/",
+            "avatar": "avatarsx"
+        },
+        "generatedAt": "2026-12-18T15:29:06+00:00"
+    },
+    "moonryph": {
+        "entry": {
+            "slug": "moonryph",
+            "fansly": "moonryph",
+            "channel": "Moonryph",
+            "twitch": "moonryph",
+            "xHandles": [
+                "moonryph"
+            ],
+            "socials": "https://linktr.ee/moonryph",
+            "avatar": "avatarsx"
+        },
+        "generatedAt": "2026-12-18T15:29:06+00:00"
+    },
+    "sweetbriar": {
+        "entry": {
+            "slug": "sweetbriar",
+            "fansly": "sweetbriar",
+            "joystick": "sweetbriarvt",
+            "channel": "SweetBriar",
+            "twitch": "sweetbriarvt",
+            "youtube": "sweetbriarvt",
+            "xHandles": [
+                "sweetbriarvt"
+            ],
+            "socials": "https://sweetbriarvt.carrd.co/",
+            "avatar": "avatarsx"
+        },
+        "generatedAt": "2026-12-18T15:29:06+00:00"
     }
 }

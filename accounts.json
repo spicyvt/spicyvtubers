@@ -563,7 +563,7 @@
     "channel": "SwitchyValVA",
     "twitch": "switchyvalva",
     "kick": "switchyvalva",
-    "xHandles": ["switchyvalx", "switchyvalva"],
+    "xHandles": ["switchyvalx", "switchyvalva", "switchyvalaudio"],
     "socials": "https://switchyvalaudios.com/",
     "other": [
       {
@@ -16070,6 +16070,36 @@
     "youtube": "dolcie_vt",
     "xHandles": ["dolcie_vt"],
     "socials": "https://linktr.ee/missdolcie",
+    "avatar": "avatarsx"
+  },
+  {
+    "slug": "wraithwoof",
+    "fansly": "wraithwoof",
+    "channel": "WraithWoof",
+    "twitch": "wraithwoof",
+    "youtube": "woofwraithwoof",
+    "xHandles": ["wraithwoof"],
+    "socials": "https://wraithwoof.carrd.co/",
+    "avatar": "avatarsx"
+  },
+  {
+    "slug": "moonryph",
+    "fansly": "moonryph",
+    "channel": "Moonryph",
+    "twitch": "moonryph",
+    "xHandles": ["moonryph"],
+    "socials": "https://linktr.ee/moonryph",
+    "avatar": "avatarsx"
+  },
+  {
+    "slug": "sweetbriar",
+    "fansly": "sweetbriar",
+    "joystick": "sweetbriarvt",
+    "channel": "SweetBriar",
+    "twitch": "sweetbriarvt",
+    "youtube": "sweetbriarvt",
+    "xHandles": ["sweetbriarvt"],
+    "socials": "https://sweetbriarvt.carrd.co/",
     "avatar": "avatarsx"
   },
   {
