@@ -1,0 +1,67 @@
+{
+    "bio": "Watch me make a fool of myself on the internet.",
+    "twitch": {
+        "id": "598591393",
+        "login": "lilsavatar",
+        "displayName": "LilSavatar",
+        "createdAt": "2020-10-22T03:15:41.484868Z",
+        "updatedAt": "2026-12-23T02:18:47.163554Z",
+        "description": "Watch me make a fool of myself on the internet.",
+        "primaryColorHex": "8B1EB9",
+        "followers": {
+            "totalCount": 1066
+        },
+        "follows": {
+            "totalCount": 126
+        },
+        "roles": {
+            "isPartner": true,
+            "isAffiliate": false
+        },
+        "lastBroadcast": {
+            "startedAt": "2026-12-23T05:16:21.833064Z"
+        },
+        "profileImageUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/3e729984-cc91-4798-9b75-4c21bb182ce7-profile_image-300x300.png",
+        "fetchedAt": "2026-12-24T21:26:48Z"
+    },
+    "youtube": {
+        "id": "UCDgZeEtkMOKPDjc7-UJPaiw",
+        "handle": "LilSavatar",
+        "title": "Savatar",
+        "description": "Variety Streamer New to Vtubing \n\n",
+        "channelUrl": "https://www.youtube.com/channel/UCDgZeEtkMOKPDjc7-UJPaiw",
+        "keywords": "",
+        "profileImageUrl": "https://yt3.googleusercontent.com/GLhrkz3J8clGP68kBCy-JdebaVvm5DuRtcgYsgqaW4PeCSxh6YF2IjW8G-A14q_HhIYUC7tC=h300",
+        "subscriberCountText": null,
+        "videoCountText": null,
+        "fetchedAt": "2026-12-24T21:26:49Z"
+    },
+    "twitter": {
+        "lilsavatar": {
+            "id": "1486162253724278784",
+            "handle": "lilsavatar",
+            "displayName": "Sav | Cow Vtuber 🐮✨",
+            "description": "I&#x27;m just a lil guy ~ she/they\ntwitch partner 💜 cosplayer\n@lilsavatarvt\nemail: lilsavatar@gmail.com",
+            "profileImageUrl": "https://pbs.twimg.com/profile_images/2109386448386314240/YBRgtdu3_400x400.jpg",
+            "followersCount": 13020,
+            "followingCount": 191,
+            "postsCount": 2326,
+            "accountCreatedAt": "2022-01-26T02:21:25.323Z",
+            "profileUrl": "https://x.com/lilsavatar",
+            "fetchedAt": "2026-12-24T21:26:51Z"
+        },
+        "lilsavatarvt": {
+            "id": "2108390266163929088",
+            "handle": "lilsavatarvt",
+            "displayName": "Savatar 🐮✨| Cow Vtuber",
+            "description": "VTuber, Variety Gamer, She/Her\nTwitch Partner\nhttps://t.co/W4Qx69xXX1\nmodel by: @tutuzhi0v0\nmain account: @lilsavatar",
+            "profileImageUrl": "https://pbs.twimg.com/profile_images/2109386668755066880/7TEubk_3_400x400.jpg",
+            "followersCount": 133,
+            "followingCount": 20,
+            "postsCount": 19,
+            "accountCreatedAt": "2026-10-09T02:53:34.031Z",
+            "profileUrl": "https://x.com/lilsavatarvt",
+            "fetchedAt": "2026-12-24T21:26:52Z"
+        }
+    }
+}
